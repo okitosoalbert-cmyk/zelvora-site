@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rénovations Belair · Démo entrepreneur par Zelvora Enterprise</title>
+<meta name="description" content="Site de démonstration réalisé par Zelvora Enterprise pour un entrepreneur en rénovation fictif : services, réalisations, zones desservies et demande d'estimation.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/demos/demo.css">
+<link rel="preload" href="/demos/img/reno-cuisine.webp" as="image" type="image/webp">
+<style>
+:root{--forest:#1F2A24;--forest-2:#2C3A32;--sage:#EEF0E8;--gold:#C9A227;--gold-hi:#D9B640;--ink:#1A221D;--soft:#4F5B53;--line:#D9DED3}
+body{background:#fff;color:var(--ink)}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05}
+h2{font-size:clamp(2rem,4vw,3rem);font-weight:800}
+.over{font-weight:600;font-size:.88rem;letter-spacing:.12em;text-transform:uppercase;color:#8A6D0F;margin-bottom:.8rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.95rem 1.4rem;border-radius:12px;border:2px solid transparent;cursor:pointer;font:600 1rem/1 "Figtree",system-ui,sans-serif;text-decoration:none;transition:background .15s ease}
+.btn-gold{background:var(--gold);color:var(--forest)}
+.btn-gold:hover{background:var(--gold-hi)}
+.btn-line{border-color:rgba(255,255,255,.6);color:#fff}
+.btn-line:hover{background:rgba(255,255,255,.08)}
+
+.head{position:sticky;top:0;z-index:10;background:var(--forest);color:#fff}
+.head .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0}
+.brand{display:flex;align-items:center;gap:.6rem;font:800 1.3rem/1 "Bricolage Grotesque",sans-serif;text-decoration:none;letter-spacing:-.02em}
+.brand svg{width:30px;height:30px;color:var(--gold)}
+.head nav ul{display:flex;gap:1.6rem;list-style:none;margin:0;padding:0}
+.head nav a{text-decoration:none;font-weight:500;opacity:.9}
+.head nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.head .btn{padding:.75rem 1.1rem}
+.head :focus-visible,.hero :focus-visible{outline-color:var(--gold)}
+.tel{font-weight:600;text-decoration:none;white-space:nowrap}
+.head .btn{white-space:nowrap}
+@media (max-width:900px){.head nav,.head .tel{display:none}}
+@media (max-width:480px){.brand{font-size:1.08rem}.brand svg{width:26px;height:26px}.head .btn{padding:.7rem .85rem;font-size:.92rem}}
+
+.hero{background:var(--forest);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:3.5rem;align-items:center;padding:4.5rem 0 5rem}
+.hero h1{font-size:clamp(2.5rem,5.6vw,4.6rem);font-weight:800;max-width:13ch}
+.hero p.lead{color:#C9D2CB;font-size:1.15rem;max-width:46ch;margin-top:1.3rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.checks{list-style:none;margin:2.2rem 0 0;padding:0;display:grid;gap:.6rem}
+.checks li{display:flex;gap:.6rem;align-items:center;color:#E3E8E2}
+.checks svg{width:20px;height:20px;color:var(--gold);flex:none}
+.hero-photo{position:relative}
+.hero-photo img{width:100%;aspect-ratio:16/11;object-fit:cover;border-radius:20px}
+.badge{position:absolute;left:-1.5rem;bottom:-1.5rem;background:var(--gold);color:var(--forest);border-radius:16px;padding:1rem 1.2rem;box-shadow:0 18px 40px rgba(0,0,0,.3)}
+.badge b{display:block;font:800 1.8rem/1 "Bricolage Grotesque",sans-serif}
+.badge span{font-weight:600;font-size:.9rem}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:3rem;padding:3rem 0 4rem}.badge{left:1rem}}
+
+section{padding:5.5rem 0}
+@media (max-width:760px){section{padding:4rem 0}}
+.intro{color:var(--soft);max-width:56ch;margin-top:1rem}
+
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;margin-top:2.5rem}
+.svc{background:var(--sage);border-radius:20px;padding:1.7rem}
+.svc svg{width:40px;height:40px;color:var(--forest)}
+.svc h3{font-size:1.25rem;margin-top:1rem}
+.svc p{color:var(--soft);margin-top:.5rem;font-size:.98rem}
+@media (max-width:960px){.services{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.services{grid-template-columns:1fr}}
+
+.work{background:var(--sage)}
+.projects{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2.5rem}
+.project{margin:0;background:#fff;border-radius:22px;overflow:hidden}
+.project img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.project figcaption{padding:1.3rem 1.5rem 1.5rem}
+.project b{display:block;font:700 1.25rem/1.25 "Bricolage Grotesque",sans-serif}
+.project ul{list-style:none;margin:.7rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem}
+.project li{background:var(--sage);color:var(--forest);font-size:.88rem;font-weight:600;padding:.35rem .7rem;border-radius:999px}
+@media (max-width:760px){.projects{grid-template-columns:1fr}}
+
+.steps{list-style:none;margin:2.5rem 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;counter-reset:s}
+.steps li{counter-increment:s;border-top:3px solid var(--forest);padding-top:1.2rem}
+.steps li::before{content:"0" counter(s);font:800 1rem/1 "Bricolage Grotesque",sans-serif;color:#8A6D0F}
+.steps h3{font-size:1.2rem;margin-top:.6rem}
+.steps p{color:var(--soft);margin-top:.4rem;font-size:.98rem}
+@media (max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:540px){.steps{grid-template-columns:1fr}}
+
+.zones{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.4rem;padding:0;list-style:none}
+.zones li{border:1.5px solid var(--line);border-radius:999px;padding:.5rem .9rem;font-weight:500}
+
+.quote{background:var(--forest);color:#fff}
+.quote-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:3.5rem;align-items:start}
+.quote h2{color:#fff}
+.quote .intro{color:#C9D2CB}
+.quote-photo{margin-top:2rem;border-radius:20px;overflow:hidden}
+.quote-photo img{width:100%;aspect-ratio:3/2;object-fit:cover}
+form{background:#fff;color:var(--ink);border-radius:22px;padding:2rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.field{display:grid;gap:.35rem}
+.field.full,.form-end{grid-column:1/-1}
+label{font-weight:600;font-size:.95rem}
+input,select,textarea{font:inherit;color:var(--ink);border:1.5px solid #B9C2B8;border-radius:10px;padding:.75rem .85rem;background:#fff;width:100%}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--forest);outline-offset:1px;border-color:var(--forest)}
+.form-end{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between}
+.form-end small{color:var(--soft)}
+form .btn-gold:focus-visible{outline-color:var(--forest)}
+@media (max-width:900px){.quote-grid{grid-template-columns:1fr;gap:2rem}form{grid-template-columns:1fr;padding:1.5rem}}
+
+.site-foot{background:#141B17;color:#C9D2CB}
+.site-foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;padding:2rem 0}
+.site-foot b{color:#fff}
+</style>
+</head>
+<body>
+
+<div class="zv-bar" role="note" aria-label="À propos de ce site">
+  <div class="wrap">
+    <p><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#FFC83D"/><path d="M17 25h30L19 47h28" stroke="#0E5E5A" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Site de démonstration réalisé par Zelvora Enterprise. L'entreprise est fictive.</p>
+    <a href="/#contact">Je veux un site comme celui-ci →</a>
+  </div>
+</div>
+
+<header class="head">
+  <div class="wrap">
+    <a class="brand" href="#top"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 15L16 5l12 10M8 12v15h16V12"/><path d="M13 27v-8h6v8"/></svg>Rénovations Belair</a>
+    <nav aria-label="Navigation de l'entreprise">
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#realisations">Réalisations</a></li>
+        <li><a href="#methode">Notre méthode</a></li>
+      </ul>
+    </nav>
+    <span class="tel">450 555-0188</span>
+    <a class="btn btn-gold" href="#estimation">Estimation gratuite</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="t-hero" style="padding:0">
+    <div class="wrap">
+      <div>
+        <h1 id="t-hero">Cuisines et salles de bain, clé en main.</h1>
+        <p class="lead">De la conception à la dernière finition, une seule équipe gère votre projet. Vous connaissez le prix et la date de fin avant qu'on commence.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#estimation">Demander une estimation</a>
+          <a class="btn btn-line" href="#realisations">Voir nos réalisations</a>
+        </div>
+        <ul class="checks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Estimation gratuite à domicile</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Entrepreneur licencié et assuré</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Travaux garantis deux ans</li>
+        </ul>
+      </div>
+      <div class="hero-photo">
+        <img src="/demos/img/reno-cuisine.webp" width="1600" height="1000" alt="Cuisine rénovée moderne : armoires grises laquées, grand îlot en quartz blanc et trois luminaires suspendus.">
+        <p class="badge"><b>6 semaines</b><span>pour une cuisine complète</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" aria-labelledby="t-svc">
+    <div class="wrap">
+      <p class="over">Ce qu'on fait</p>
+      <h2 id="t-svc">Quatre spécialités, un seul interlocuteur.</h2>
+      <div class="services">
+        <article class="svc"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="16" width="30" height="18" rx="2"/><path d="M5 23h30M14 16v18M20 8v8M12 8h16"/></svg><h3>Cuisines</h3><p>Armoires sur mesure, comptoirs de quartz, îlots, plomberie et électricité.</p></article>
+        <article class="svc"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20h28v5a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z"/><path d="M10 20V9a3 3 0 0 1 6 0M12 33l-1 3M28 33l1 3"/></svg><h3>Salles de bain</h3><p>Douches en céramique, vanités doubles, planchers chauffants.</p></article>
+        <article class="svc"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M5 18L20 7l15 11"/><path d="M8 16v18h24V16"/><path d="M8 26h24"/></svg><h3>Sous-sols</h3><p>Isolation, insonorisation, chambre ou salle familiale aménagée.</p></article>
+        <article class="svc"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M5 30h30M5 22h30M5 14h30"/><path d="M14 14v8M26 22v8M22 6v8"/></svg><h3>Planchers</h3><p>Bois franc, vinyle de luxe et céramique, pose et sablage.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="realisations" class="work" aria-labelledby="t-work">
+    <div class="wrap">
+      <p class="over">Réalisations</p>
+      <h2 id="t-work">Des projets livrés à temps, au prix annoncé.</h2>
+      <div class="projects">
+        <figure class="project">
+          <img src="/demos/img/reno-cuisine.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Cuisine contemporaine terminée avec îlot central et armoires du plancher au plafond.">
+          <figcaption><b>Cuisine ouverte sur la salle à manger</b><ul><li>Blainville</li><li>6 semaines</li><li>Îlot en quartz</li></ul></figcaption>
+        </figure>
+        <figure class="project">
+          <img src="/demos/img/reno-sdb.webp" width="900" height="600" loading="lazy" decoding="async" alt="Salle de bain rénovée : douche vitrée en céramique blanche et vanité double grise.">
+          <figcaption><b>Salle de bain principale</b><ul><li>Laval</li><li>3 semaines</li><li>Douche vitrée</li></ul></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="methode" aria-labelledby="t-method">
+    <div class="wrap">
+      <p class="over">Notre méthode</p>
+      <h2 id="t-method">Pas de surprise, du début à la fin.</h2>
+      <ol class="steps">
+        <li><h3>Visite gratuite</h3><p>On mesure, on écoute vos idées et on vous conseille sur place.</p></li>
+        <li><h3>Soumission détaillée</h3><p>Prix fixe, matériaux choisis et calendrier, sous 5 jours ouvrables.</p></li>
+        <li><h3>Chantier propre</h3><p>Protection des planchers, nettoyage chaque soir, un chef de chantier joignable.</p></li>
+        <li><h3>Inspection finale</h3><p>On fait le tour ensemble. Rien n'est facturé avant votre satisfaction.</p></li>
+      </ol>
+      <h3 style="margin-top:3.5rem;font-size:1.4rem">Zones desservies</h3>
+      <ul class="zones">
+        <li>Laval</li><li>Blainville</li><li>Boisbriand</li><li>Rosemère</li><li>Terrebonne</li><li>Mirabel</li><li>Saint-Jérôme</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="estimation" class="quote" aria-labelledby="t-quote">
+    <div class="wrap quote-grid">
+      <div>
+        <h2 id="t-quote">Demandez votre estimation gratuite.</h2>
+        <p class="intro">Décrivez votre projet en quelques lignes. On vous rappelle sous 24 heures pour planifier la visite.</p>
+        <div class="quote-photo"><img src="/demos/img/reno-chantier.webp" width="900" height="600" loading="lazy" decoding="async" alt="Un menuisier trace une ligne au crayon sur une planche de bois, copeaux sur l'établi."></div>
+      </div>
+      <form class="demo-form" novalidate>
+        <div class="field"><label for="q-type">Type de travaux</label>
+          <select id="q-type"><option>Cuisine</option><option>Salle de bain</option><option>Sous-sol</option><option>Planchers</option><option>Autre</option></select>
+        </div>
+        <div class="field"><label for="q-budget">Budget approximatif</label>
+          <select id="q-budget"><option>Je ne sais pas encore</option><option>Moins de 15 000 $</option><option>15 000 à 35 000 $</option><option>35 000 à 60 000 $</option><option>Plus de 60 000 $</option></select>
+        </div>
+        <div class="field"><label for="q-name">Nom</label><input id="q-name" autocomplete="name"></div>
+        <div class="field"><label for="q-tel">Téléphone</label><input id="q-tel" type="tel" autocomplete="tel"></div>
+        <div class="field full"><label for="q-city">Ville</label><input id="q-city" autocomplete="address-level2"></div>
+        <div class="field full"><label for="q-msg">Votre projet</label><textarea id="q-msg" placeholder="Par exemple : refaire la cuisine au complet, garder la disposition actuelle…"></textarea></div>
+        <div class="form-end">
+          <small>Réponse sous 24 heures ouvrables.</small>
+          <button class="btn btn-gold" type="submit">Recevoir mon estimation</button>
+        </div>
+        <p class="demo-msg form-end" role="status" tabindex="-1">Ceci est une démonstration : aucune demande n'a été envoyée. Sur votre vrai site, chaque demande d'estimation arrive directement dans votre boîte courriel.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="site-foot"><div class="wrap"><span><b>Rénovations Belair</b> · Entrepreneur général</span><span>Laval et Rive-Nord</span></div></div>
+  <div class="zv-foot"><div class="wrap"><span>Démonstration réalisée par <a href="/">Zelvora Enterprise</a>. Entreprise, adresse et téléphone fictifs.</span><span>Photos : Unsplash</span></div></div>
+</footer>
+
+<script>
+document.querySelectorAll(".demo-form").forEach(function(f){
+  f.addEventListener("submit", function(e){ e.preventDefault(); var m = f.querySelector(".demo-msg"); m.classList.add("show"); m.focus(); });
+});
+</script>
+</body>
+</html>
