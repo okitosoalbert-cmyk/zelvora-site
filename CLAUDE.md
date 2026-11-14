@@ -17,22 +17,15 @@ Le propriétaire est francophone : réponds en français.
 - Titres : Bricolage Grotesque (500, 700, 800). Texte : Figtree (400, 500, 600).
 
 ## Skills à utiliser pour améliorer le site
-Quand on te demande d'améliorer, de modifier ou de compléter le site, charge d'abord les skills
-pertinentes parmi celles disponibles (si une skill n'est pas installée, dis-le et continue sans elle) :
+Quand on te demande d'améliorer, de modifier ou de compléter le site, commence par regarder
+TOUTES les skills, plugins et agents disponibles dans ton environnement, et utilise les meilleurs
+pour chaque aspect : design, interface et expérience utilisateur, accessibilité, identité de marque,
+images et bannières, rédaction et marketing, référencement Google, performance, tests.
+Ne te limite à aucune liste : si tu connais une skill plus adaptée ou plus puissante, utilise-la.
 
-1. **frontend-design** : avant tout changement visuel, pour garder un design distinctif et éviter
-   l'apparence « modèle générique ».
-2. **ui-ux-pro-max** : pour toute revue ou amélioration de l'interface (accessibilité, mobile,
-   lisibilité, formulaire, conversion). Termine par sa liste de vérification avant livraison.
-3. **brand** et **design** : pour le logo, les couleurs, le ton des textes et toute nouvelle image
-   (bannières, image de partage `og.png`, icônes).
-4. **banner-design** : pour les bannières des réseaux sociaux et les visuels d'en-tête.
-5. **searchfit-seo** (seo-check, on-page-seo, schema-markup, technical-seo) : après chaque changement
-   de contenu, pour le référencement Google (titres, descriptions, données structurées, vitesse).
-6. **marketing** (content-creation, draft-content) : pour réécrire les textes de vente de façon claire et convaincante.
-
-Ordre conseillé pour une amélioration complète : ui-ux-pro-max (audit) → frontend-design et brand
-(propositions) → modifications → searchfit-seo (vérification) → test mobile et ordinateur → push.
+Pour une amélioration complète, une démarche efficace : audit de l'existant → propositions →
+modifications → vérification (référencement, accessibilité, performance) → test mobile et
+ordinateur → push.
 
 ## Règles
 - Garde le site accessible : contraste suffisant, focus clavier visible, `prefers-reduced-motion` respecté.
