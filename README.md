@@ -14,6 +14,7 @@ Site vitrine de l'agence Zelvora Enterprise.
 | `logo.svg` | Logo Zelvora (aussi utilisé comme icône d'onglet) |
 | `og.png` | Image affichée quand on partage le lien sur les réseaux sociaux |
 | `fonts/` | Polices Bricolage Grotesque et Figtree, hébergées sur le site |
+| `demos/` | Trois sites de démonstration (restaurant, salon, rénovation) pour des entreprises fictives, avec leurs photos Unsplash dans `demos/img/` |
 | `netlify.toml` | Configuration Netlify |
 
 ## Modifier le site
