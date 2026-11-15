@@ -371,6 +371,46 @@ footer{background:var(--teal-deep);color:#CFE5E1;padding:2.5rem 0}
  .btn{transition:background-color .2s ease,color .2s ease,box-shadow .2s ease}
 }
 .example:focus-visible,.chip:focus-visible,.btn:focus-visible{outline:3px solid #FFC83D;outline-offset:4px}
+
+/* Portfolio + hero redesign — warm editorial direction, no new dependencies */
+.hero{position:relative;background:radial-gradient(ellipse at 78% 12%,#19746c 0%,transparent 42%),linear-gradient(145deg,#0c5551 0%,#0e5e5a 62%,#094642 100%);padding-top:5.25rem}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.12;background-image:radial-gradient(#fff 0.65px,transparent 0.65px);background-size:20px 20px;mask-image:linear-gradient(to right,transparent 20%,#000 100%)}
+.hero-grid{position:relative;gap:clamp(2rem,5vw,5rem);grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}
+.hero-copy{padding-bottom:5.5rem}
+.hero h1{font-size:clamp(3.1rem,6.25vw,5.8rem);line-height:1.025;letter-spacing:-.052em;max-width:12ch}
+.hero-highlight{color:var(--sun);text-wrap:balance}
+.eyebrow{display:flex;align-items:center;gap:.65rem;font-size:.91rem;letter-spacing:.035em;text-transform:uppercase}
+.eyebrow-dot{display:inline-block;flex:none;width:9px;height:9px;background:var(--sun);border-radius:50%;box-shadow:0 0 0 5px rgba(255,200,61,.15)}
+.hero .lede{font-size:clamp(1.06rem,1.5vw,1.18rem);line-height:1.72;max-width:51ch}
+.hero-actions .btn{min-height:52px;justify-content:center}
+.hero-facts{border-top:1px solid rgba(255,255,255,.23);padding-top:1.45rem;gap:1.2rem 1.9rem}
+.hero-facts li{flex:1 1 130px}
+.preview{padding-top:1.2rem}
+.preview-label{display:flex;align-items:center;gap:.55rem;font-size:.94rem}
+.preview-label-mark{color:var(--sun);font-size:1.25rem}
+.browser{border:1px solid rgba(255,255,255,.2);box-shadow:0 22px 70px rgba(0,29,28,.3);border-radius:18px 18px 0 0}
+.chip{transition:background .2s,border-color .2s,color .2s}
+.examples-sec{background:linear-gradient(180deg,#fff 0%,#f7faf9 100%);padding-bottom:6.5rem}
+.examples-sec .section-head{align-items:end;gap:2rem;margin-bottom:2.6rem}
+.examples-sec .section-head h2{max-width:17ch;line-height:1.09}
+.examples-sec .section-head h2 em{font-style:normal;color:var(--teal)}
+.examples-sec .section-head .lede{max-width:39ch}
+.portfolio-kicker{font-weight:800;letter-spacing:.13em;font-size:.75rem;color:var(--teal);margin-bottom:1rem}
+.examples{gap:1.3rem}
+.example{padding:10px 10px 18px;background:#fff;border:1px solid #e3eae9;border-radius:24px;box-shadow:0 10px 30px rgba(22,35,59,.045);transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+.example-shot{border-radius:16px;border:0}
+.ex-body{aspect-ratio:4/3.15}
+.ex-cap{margin:1.15rem .55rem .2rem}
+.ex-cap b{font-size:1.18rem}
+.ex-cap small{line-height:1.5;margin-top:.3rem}
+.ex-link{margin-top:1rem;display:inline-flex;align-items:center;gap:.4rem;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+.example:focus-visible{outline-color:var(--teal)}
+@media (hover:hover) and (pointer:fine){.example:hover{transform:translateY(-5px);border-color:#b7d5d0;box-shadow:0 24px 55px rgba(22,35,59,.11)}.example:hover .example-shot{transform:none;box-shadow:none}.example:hover .ex-link{gap:.65rem}}
+.demo-note{border-left:3px solid var(--sun);padding-left:1rem;max-width:75ch;line-height:1.55}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr;gap:1.5rem}.hero-copy{padding-bottom:1rem}.hero{padding-top:3.5rem}.preview{padding-top:0}.hero h1{max-width:13ch}.examples-sec .section-head{align-items:start}}
+@media (max-width:860px){.examples{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.hero{padding-top:3rem}.hero h1{font-size:clamp(2.85rem,12vw,4.2rem)}.hero-actions .btn{width:100%}.hero-facts{gap:1rem}.hero-facts li{flex:1 1 40%}.examples{grid-template-columns:1fr}.example{padding:8px 8px 16px}.examples-sec .section-head{gap:1rem}.examples-sec .section-head h2{font-size:clamp(2rem,9vw,2.8rem)}}
+@media (prefers-reduced-motion:reduce){.example,.chip{transition:none}}
 </style>
 </head>
 <body>
@@ -402,12 +442,12 @@ footer{background:var(--teal-deep);color:#CFE5E1;padding:2.5rem 0}
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">Création de sites web pour petites entreprises</p>
-        <h1 id="hero-title">Votre entreprise mérite un vrai site web.</h1>
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Studio web indépendant · Canada & international</p>
+        <h1 id="hero-title">Votre entreprise mérite un <span class="hero-highlight">vrai site web.</span></h1>
         <p class="lede">Zelvora Enterprise crée des sites clairs, rapides et faciles à trouver sur Google, pour les petites entreprises d'ici et d'ailleurs. Prix fixe, délais courts, et quelqu'un qui répond quand vous avez une question.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#contact">Demander un devis gratuit</a>
-          <a class="btn btn-ghost" href="#forfaits">Voir les forfaits</a>
+          <a class="btn btn-ghost" href="#exemples">Découvrir nos créations <span aria-hidden="true">↗</span></a>
         </div>
         <ul class="hero-facts">
           <li><strong>Dès 750 $</strong>prix fixe, sans surprise</li>
@@ -417,7 +457,7 @@ footer{background:var(--teal-deep);color:#CFE5E1;padding:2.5rem 0}
       </div>
 
       <div class="preview">
-        <p class="preview-label" id="preview-label">Votre site pourrait ressembler à ça :</p>
+        <p class="preview-label" id="preview-label"><span class="preview-label-mark" aria-hidden="true">✳</span> Explorez un aperçu de nos créations</p>
         <div class="chips" role="group" aria-labelledby="preview-label">
           <button class="chip" type="button" aria-pressed="true" data-kind="resto">Restaurant</button>
           <button class="chip" type="button" aria-pressed="false" data-kind="salon">Salon de coiffure</button>
@@ -471,24 +511,24 @@ footer{background:var(--teal-deep);color:#CFE5E1;padding:2.5rem 0}
   <section id="exemples" class="examples-sec" aria-labelledby="examples-title" style="padding-top:0">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="examples-title">Trois démos à visiter, trois métiers.</h2>
-        <p class="lede">Cliquez et naviguez : ce sont de vrais sites complets, sur ordinateur comme sur téléphone. Les couleurs, les textes et les boutons changent selon ce que vos clients doivent faire.</p>
+        <div><p class="portfolio-kicker">NOTRE SAVOIR-FAIRE EN IMAGES</p><h2 id="examples-title">Des sites pensés pour <em>de vrais besoins.</em></h2></div>
+        <p class="lede">Explorez trois expériences interactives imaginées pour des métiers différents. Chaque détail est conçu autour de ce que leurs visiteurs viennent chercher.</p>
       </div>
-      <div class="examples">
+      <div class="examples" aria-label="Trois démonstrations de sites web">
         <a class="example" href="/demos/restaurant.html" style="--e1:#2B1A14;--e3:#E8A13A;--ef:Georgia,serif">
           <div class="example-shot" aria-hidden="true"><div class="ex-bar"><i></i><i></i><i></i><span>chezmarguerite.ca</span></div><div class="ex-body"><img src="/demos/img/resto-salle.webp" width="1400" height="900" alt="" loading="lazy" decoding="async"><strong>Cuisine de saison, au cœur du quartier.</strong><span>Réserver une table</span></div></div>
-          <div class="ex-cap"><b>Restaurant · Chez Marguerite</b><small>Carte de la semaine, réservation en ligne, horaires et plan.</small><span class="ex-link">Visiter la démo</span></div>
+          <div class="ex-cap"><b>Restaurant · Chez Marguerite</b><small>Carte de la semaine, réservation en ligne, horaires et plan.</small><span class="ex-link">Explorer le projet <span aria-hidden="true">↗</span></span></div>
         </a>
         <a class="example" href="/demos/salon.html" style="--e1:#3B1E54;--e3:#E39AC3;--ef:var(--display)">
           <div class="example-shot" aria-hidden="true"><div class="ex-bar"><i></i><i></i><i></i><span>studionoa.ca</span></div><div class="ex-body"><img src="/demos/img/salon-espace.webp" width="1400" height="900" alt="" loading="lazy" decoding="async"><strong>Coupe, couleur et soins, sur rendez-vous.</strong><span>Prendre rendez-vous</span></div></div>
-          <div class="ex-cap"><b>Salon de coiffure · Studio Noa</b><small>Services et tarifs, galerie photo, prise de rendez-vous en trois étapes.</small><span class="ex-link">Visiter la démo</span></div>
+          <div class="ex-cap"><b>Salon de coiffure · Studio Noa</b><small>Services et tarifs, galerie photo, prise de rendez-vous en trois étapes.</small><span class="ex-link">Explorer le projet <span aria-hidden="true">↗</span></span></div>
         </a>
         <a class="example" href="/demos/renovation.html" style="--e1:#1F2A24;--e3:#C9A227;--ef:var(--display)">
           <div class="example-shot" aria-hidden="true"><div class="ex-bar"><i></i><i></i><i></i><span>renovationsbelair.ca</span></div><div class="ex-body"><img src="/demos/img/reno-cuisine.webp" width="1600" height="1000" alt="" loading="lazy" decoding="async"><strong>Cuisines et salles de bain, clé en main.</strong><span>Demander une estimation</span></div></div>
-          <div class="ex-cap"><b>Rénovation · Rénovations Belair</b><small>Services, réalisations, zones desservies et demande d'estimation.</small><span class="ex-link">Visiter la démo</span></div>
+          <div class="ex-cap"><b>Rénovation · Rénovations Belair</b><small>Services, réalisations, zones desservies et demande d'estimation.</small><span class="ex-link">Explorer le projet <span aria-hidden="true">↗</span></span></div>
         </a>
       </div>
-      <p class="demo-note">Ces sites de démonstration ont été réalisés par Zelvora pour des entreprises fictives. Vos futurs projets apparaîtront ici.</p>
+      <p class="demo-note">Projets de démonstration pour des entreprises fictives, créés afin de montrer notre approche. Ils ne représentent pas des commandes clients.</p>
     </div>
   </section>
 
