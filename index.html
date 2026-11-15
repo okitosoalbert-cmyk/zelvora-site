@@ -513,6 +513,20 @@ html{scroll-padding-top:88px}
 @media(max-width:999px){.signature-project{grid-template-columns:1fr;min-height:0}.signature-intro{padding:2rem}.signature-intro h3{margin:1.6rem 0 .6rem}.signature-action{margin-top:.2rem}.signature-stage{min-height:350px;padding-top:2rem}.signature-browser{max-width:none}.signature-screen{height:320px}}
 @media(max-width:620px){.signature-projects{gap:1.2rem}.signature-project{border-radius:20px}.signature-intro{padding:1.45rem}.signature-intro h3{font-size:2.3rem}.signature-description{font-size:.93rem}.signature-stage{min-height:260px;padding:2.2rem 0 0 .75rem}.signature-browser{transform:translate(.5rem,.7rem) rotate(-1deg)}.signature-screen{height:270px}.signature-screen-nav{padding:1rem}.signature-screen-nav span{display:none}.signature-screen-copy{padding:2rem 1.1rem}.signature-screen-copy strong{font-size:1.75rem}.signature-open{top:.55rem;right:.55rem}.signature-features{margin:1rem 0}}
 @media(prefers-reduced-motion:reduce){.signature-browser,.signature-action span{transition:none!important}.signature-stage:hover .signature-browser{transform:none}}
+
+/* Immersive case-study reveals, anchored to the visitor's own scroll. */
+@media (min-width:1000px) and (prefers-reduced-motion:no-preference){
+ .signature-project{--zv-progress:0}
+ .signature-project .signature-screen img{transform:scale(calc(1.12 - var(--zv-progress)*.12));transform-origin:center;will-change:transform}
+ .signature-project .signature-browser{transform:translateY(calc(34px - var(--zv-progress)*25px)) scale(calc(.93 + var(--zv-progress)*.07)) rotate(calc(-2deg + var(--zv-progress)*2deg))}
+ .signature-project:nth-child(even) .signature-browser{transform:translateY(calc(34px - var(--zv-progress)*25px)) scale(calc(.93 + var(--zv-progress)*.07)) rotate(calc(2deg - var(--zv-progress)*2deg))}
+ .signature-project:hover .signature-browser,.signature-project:nth-child(even):hover .signature-browser{transform:translateY(4px) scale(1.01) rotate(0)}
+ .signature-project .signature-intro{transform:translateY(calc(18px - var(--zv-progress)*18px));opacity:calc(.82 + var(--zv-progress)*.18)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .hero-copy>h1 .hero-highlight{background-size:0% 100%;animation:zv-highlight .9s .65s ease-out forwards;background-repeat:no-repeat}
+ @keyframes zv-highlight{to{background-size:100% 100%}}
+}
 </style>
 </head>
 <body>
@@ -973,5 +987,26 @@ html{scroll-padding-top:88px}
 
 
 
+<script>(function(){
+ if(!('requestAnimationFrame' in window))return;
+ var projects=Array.from(document.querySelectorAll('.signature-project'));
+ if(!projects.length)return;
+ var reduced=matchMedia('(prefers-reduced-motion: reduce)'),wide=matchMedia('(min-width:1000px)'),queued=false;
+ function clamp(n){return Math.max(0,Math.min(1,n))}
+ function render(){
+  queued=false;
+  projects.forEach(function(project){
+   if(reduced.matches||!wide.matches){project.style.removeProperty('--zv-progress');return}
+   var rect=project.getBoundingClientRect();
+   var p=clamp((innerHeight-rect.top)/(innerHeight+rect.height*.25));
+   project.style.setProperty('--zv-progress',p.toFixed(3));
+  });
+ }
+ function request(){if(!queued){queued=true;requestAnimationFrame(render)}}
+ addEventListener('scroll',request,{passive:true});addEventListener('resize',request,{passive:true});
+ if(reduced.addEventListener)reduced.addEventListener('change',request);
+ if(wide.addEventListener)wide.addEventListener('change',request);
+ request();
+})();</script>
 </body>
 </html>
