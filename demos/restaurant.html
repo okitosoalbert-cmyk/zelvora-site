@@ -42,6 +42,33 @@ h2{font-size:clamp(2rem,4vw,3rem);color:var(--brick)}
 .hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
 .hero :focus-visible{outline-color:var(--amber)}
 
+/* Editorial motion: restrained, accessible and useful */
+.hero{min-height:min(88svh,850px);background-attachment:scroll}
+.hero::before{background:linear-gradient(90deg,rgba(25,14,10,.86) 0%,rgba(25,14,10,.47) 58%,rgba(25,14,10,.20) 100%)}
+.hero .wrap{padding:clamp(5rem,10vw,9rem) 0 clamp(4rem,7vw,7rem)}
+.hero h1{font-size:clamp(3.4rem,8vw,7.8rem);letter-spacing:-.045em;line-height:.98;max-width:12ch;text-wrap:balance}
+.hero p.lead{font-size:clamp(1rem,1.7vw,1.3rem);line-height:1.65;max-width:44ch}
+.hero .kicker{letter-spacing:.23em}
+.hero-actions .btn{transition:transform .25s ease,background .25s ease}
+.hero-actions .btn:hover{transform:translateY(-3px)}
+#carte .wrap>h2{max-width:15ch;font-size:clamp(2.7rem,5.8vw,5.4rem);letter-spacing:-.04em}
+.menu-photo img,.chef img{border-radius:4px}
+.menu-photo img{box-shadow:22px 22px 0 var(--cream)}
+.chef h2{font-size:clamp(2.8rem,5vw,5.2rem);letter-spacing:-.035em}
+.chef blockquote{font-size:clamp(1.4rem,2.2vw,2rem)}
+.reveal{opacity:1;transform:none}
+@media (prefers-reduced-motion:no-preference){
+ .js-motion .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+ .js-motion .reveal.in-view{opacity:1;transform:none}
+}
+@media(max-width:760px){
+ .hero{min-height:75svh}
+ .hero::before{background:linear-gradient(180deg,rgba(25,14,10,.18),rgba(25,14,10,.9))}
+ .hero h1{font-size:clamp(3rem,12vw,5rem)}
+ .menu-photo img{box-shadow:10px 10px 0 var(--cream)}
+}
+@media(prefers-reduced-motion:reduce){.hero-actions .btn:hover{transform:none}}
+
 /* Bande d'infos */
 .strip{background:var(--brick);color:var(--cream)}
 .strip ul{list-style:none;margin:0;padding:1.3rem 0;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
@@ -129,9 +156,9 @@ input:focus,select:focus{outline:3px solid var(--brick);outline-offset:1px;borde
 <main id="top">
   <section class="hero" aria-labelledby="t-hero">
     <div class="wrap">
-      <p class="kicker">Bistro de quartier · Montréal</p>
-      <h1 id="t-hero">Cuisine de saison, au cœur du quartier.</h1>
-      <p class="lead">Produits du marché, vins nature et une carte qui change chaque semaine. Ouvert du mardi au dimanche, brunch le week-end.</p>
+      <p class="kicker">Montréal · Une table de quartier</p>
+      <h1 id="t-hero">Les bonnes choses prennent leur temps.</h1>
+      <p class="lead">Une cuisine de saison, des produits d’ici et le plaisir de se retrouver autour d’une belle table.</p>
       <div class="hero-actions">
         <a class="btn btn-main" href="#reserver">Réserver une table</a>
         <a class="btn btn-line" href="#carte">Voir la carte</a>
@@ -147,7 +174,7 @@ input:focus,select:focus{outline:3px solid var(--brick);outline-offset:1px;borde
     </ul>
   </div>
 
-  <section id="carte" aria-labelledby="t-carte">
+  <section id="carte" class="reveal" aria-labelledby="t-carte">
     <div class="wrap">
       <p class="kicker">Semaine du 10 novembre</p>
       <h2 id="t-carte">La carte de la semaine</h2>
@@ -179,7 +206,7 @@ input:focus,select:focus{outline:3px solid var(--brick);outline-offset:1px;borde
     </div>
   </section>
 
-  <section id="cheffe" class="chef" aria-labelledby="t-chef">
+  <section id="cheffe" class="chef reveal" aria-labelledby="t-chef">
     <div class="wrap chef-grid">
       <img src="/demos/img/resto-chef.webp" width="900" height="1200" loading="lazy" decoding="async" alt="En cuisine, une assiette de homard dressée à la main, nappée de sauce.">
       <div>
@@ -192,7 +219,7 @@ input:focus,select:focus{outline:3px solid var(--brick);outline-offset:1px;borde
     </div>
   </section>
 
-  <section id="reserver" aria-labelledby="t-book">
+  <section id="reserver" class="reveal" aria-labelledby="t-book">
     <div class="wrap">
       <p class="kicker">Réservation</p>
       <h2 id="t-book">Réservez votre table en deux clics.</h2>
@@ -235,6 +262,11 @@ input:focus,select:focus{outline:3px solid var(--brick);outline-offset:1px;borde
 </footer>
 
 <script>
+if("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+  document.documentElement.classList.add("js-motion");
+  var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add("in-view");observer.unobserve(entry.target)}})},{threshold:.08,rootMargin:"0px 0px 60px 0px"});
+  document.querySelectorAll(".reveal").forEach(function(el){observer.observe(el)});
+}
 document.querySelectorAll(".demo-form").forEach(function(f){
   f.addEventListener("submit", function(e){ e.preventDefault(); var m = f.querySelector(".demo-msg"); m.classList.add("show"); m.focus(); });
 });
