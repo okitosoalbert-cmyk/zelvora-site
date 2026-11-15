@@ -148,6 +148,17 @@ input:focus,select:focus{outline:3px solid var(--brick);outline-offset:1px;borde
 @media(max-width:860px){.story-inner{display:flex;flex-direction:column}.story-heading{margin-bottom:1.5rem}.story-visual{position:relative;top:auto;height:auto;aspect-ratio:4/3;width:100%;order:-1}.story-step{min-height:auto;opacity:1;padding:2rem 0}.story-step:last-child{padding-bottom:0}.story-visual img{opacity:0;transform:none}.story-visual img:first-of-type{opacity:1}.story-visual img:not(:first-of-type){display:none}.story-step h3{font-size:clamp(1.8rem,6vw,2.5rem)}}
 @media(prefers-reduced-motion:reduce){.story-step,.story-visual img,.story-progress{transition:none!important}}
 
+
+/* One cinematic entrance; then let the visitor control the pace. */
+@media (prefers-reduced-motion:no-preference){
+  .hero .kicker,.hero h1,.hero .lead,.hero-actions{animation:hero-arrive .85s cubic-bezier(.2,.72,.18,1) both}
+  .hero h1{animation-delay:.12s}
+  .hero .lead{animation-delay:.25s}
+  .hero-actions{animation-delay:.38s}
+  @keyframes hero-arrive{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+}
+@media(max-width:860px){.hero{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.hero .kicker,.hero h1,.hero .lead,.hero-actions{animation:none!important}}
 </style>
 </head>
 <body>
@@ -325,24 +336,47 @@ document.querySelectorAll(".demo-form").forEach(function(f){
 });
 
 (function(){
-  var steps=[].slice.call(document.querySelectorAll('.story-step'));
-  var images=[].slice.call(document.querySelectorAll('.story-visual img'));
+  var story=document.querySelector('.story');
+  var steps=Array.from(document.querySelectorAll('.story-step'));
+  var images=Array.from(document.querySelectorAll('.story-visual img'));
   var progress=document.querySelector('.story-progress');
-  if(!steps.length || !('IntersectionObserver' in window) || matchMedia('(max-width:860px)').matches)return;
-  var active=0;
-  function select(i){
-    if(i===active)return;
-    active=i;
-    steps.forEach(function(el,n){el.classList.toggle('is-active',n===i)});
-    images.forEach(function(el,n){el.classList.toggle('is-active',n===i)});
-    if(progress)progress.style.transform='translateX('+(i*100)+'%)';
-  }
-  var observer=new IntersectionObserver(function(entries){
-    entries.forEach(function(entry){
-      if(entry.isIntersecting)select(Number(entry.target.dataset.story));
+  if(!story || steps.length!==3 || images.length!==3)return;
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var mobile=window.matchMedia('(max-width:860px)');
+  if(!('requestAnimationFrame' in window))return;
+  var ticking=false;
+  function clamp(v){return Math.max(0,Math.min(1,v))}
+  function update(){
+    ticking=false;
+    if(reduced.matches || mobile.matches){
+      images.forEach(function(img,i){img.style.opacity='';img.style.transform='';img.classList.toggle('is-active',i===0)});
+      steps.forEach(function(step){step.classList.add('is-active')});
+      if(progress)progress.style.transform='';
+      return;
+    }
+    var viewportCenter=window.innerHeight*.52;
+    var centers=steps.map(function(step){var box=step.getBoundingClientRect();return box.top+box.height/2});
+    var span=Math.max(1,centers[2]-centers[0]);
+    var position=clamp((viewportCenter-centers[0])/span)*2;
+    var whole=Math.min(1,Math.floor(position));
+    var mix=position-whole;
+    var weights=[0,0,0];
+    weights[whole]=1-mix;
+    weights[whole+1]=mix;
+    images.forEach(function(img,i){
+      img.style.opacity=String(weights[i]);
+      img.style.transform='scale('+(1.055-weights[i]*.055).toFixed(4)+')';
+      img.classList.toggle('is-active',weights[i]>.5);
     });
-  },{rootMargin:'-34% 0px -35% 0px',threshold:0});
-  steps.forEach(function(el){observer.observe(el)});
+    steps.forEach(function(step,i){step.classList.toggle('is-active',Math.abs(position-i)<.62)});
+    if(progress)progress.style.transform='translateX('+(position*100).toFixed(2)+'%)';
+  }
+  function schedule(){if(!ticking){ticking=true;requestAnimationFrame(update)}}
+  window.addEventListener('scroll',schedule,{passive:true});
+  window.addEventListener('resize',schedule,{passive:true});
+  if(reduced.addEventListener)reduced.addEventListener('change',schedule);
+  if(mobile.addEventListener)mobile.addEventListener('change',schedule);
+  schedule();
 })();
 </script>
 </body>
