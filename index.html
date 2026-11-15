@@ -474,6 +474,45 @@ html{scroll-padding-top:88px}
  .hero-facts strong{font-size:1.06rem}
 }
 @media (prefers-reduced-motion:reduce){.example .ex-body img,.hero-actions .btn-primary{transition:none!important;transform:none!important}}
+
+/* Signature portfolio: immersive alternating case studies */
+.signature-projects{display:grid;gap:2.1rem}
+.signature-project{--project-bg:#f4e9da;--project-ink:#332017;--project-accent:#c9853a;display:grid;grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);min-height:480px;background:var(--project-bg);border:1px solid rgba(18,44,43,.08);border-radius:28px;overflow:hidden}
+.signature-salon{--project-bg:#f4eaf1;--project-ink:#3b1e54;--project-accent:#bd669e}
+.signature-reno{--project-bg:#e8eee8;--project-ink:#1f352a;--project-accent:#8c8130}
+.signature-intro{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(1.7rem,4vw,3.5rem);color:var(--project-ink)}
+.signature-topline{display:flex;gap:1rem;align-items:center;justify-content:space-between;width:100%;font-size:.72rem;letter-spacing:.13em;font-weight:800;opacity:.8}
+.signature-intro h3{font-size:clamp(2.2rem,3.5vw,3.6rem);margin:3.3rem 0 .8rem;letter-spacing:-.055em;line-height:1.05}
+.signature-subtitle{font:700 clamp(1.1rem,1.55vw,1.4rem)/1.3 var(--display);max-width:25ch}
+.signature-description{line-height:1.65;margin-top:1.1rem;max-width:37ch;opacity:.8}
+.signature-features{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.3rem 0 1.7rem;padding:0;list-style:none}
+.signature-features li{border:1px solid currentColor;border-radius:999px;padding:.42rem .7rem;font-size:.76rem;font-weight:600;opacity:.75}
+.signature-action{margin-top:auto;display:inline-flex;gap:1.2rem;align-items:center;justify-content:space-between;text-decoration:none;font-weight:800;color:var(--project-ink);border-bottom:2px solid currentColor;padding:.7rem 0}
+.signature-action span{font-size:1.35rem;transition:transform .2s}
+.signature-action:hover span{transform:translate(3px,-3px)}
+.signature-stage{position:relative;display:flex;align-items:flex-end;padding:3.5rem 0 0 1.5rem;text-decoration:none;color:#fff;overflow:hidden;background:radial-gradient(circle at 70% 25%,rgba(255,255,255,.35),transparent 45%),color-mix(in srgb,var(--project-ink) 15%,var(--project-bg))}
+.signature-browser{width:calc(100% + 3rem);max-width:730px;min-width:0;transform:translate(1rem,1.4rem) rotate(-2deg);transform-origin:center bottom;box-shadow:0 30px 70px rgba(0,0,0,.23);border-radius:15px 15px 0 0;overflow:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.signature-stage:hover .signature-browser,.signature-stage:focus-visible .signature-browser{transform:translate(.25rem,.5rem) rotate(0)}
+.signature-browser-bar{height:36px;background:#f1f2f2;display:flex;align-items:center;gap:.75rem;padding:0 .85rem;color:#6b7375}
+.signature-dots{display:flex;gap:5px}.signature-dots i{width:8px;height:8px;border-radius:50%;background:#c6cbcc}
+.signature-address{font-size:.72rem;background:#fff;padding:.2rem .6rem;border-radius:5px;flex:1;text-align:center;max-width:290px;margin:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.signature-browser-menu{font-size:.85rem}
+.signature-screen{height:370px;position:relative;overflow:hidden;background:var(--project-ink);color:#fff}
+.signature-screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.signature-screen::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.67),rgba(0,0,0,.1)),linear-gradient(0deg,rgba(0,0,0,.3),transparent)}
+.signature-screen-nav,.signature-screen-copy{position:relative;z-index:1}
+.signature-screen-nav{display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:1.5rem 1.7rem;font-size:.75rem}
+.signature-screen-nav b{font:800 1.12rem/1 var(--display)}
+.signature-screen-copy{padding:2.6rem 2rem 2rem;display:flex;flex-direction:column;align-items:flex-start;gap:1rem}
+.signature-screen-kicker{font-size:.62rem;font-weight:800;letter-spacing:.14em}
+.signature-screen-copy strong{font:800 clamp(1.7rem,3vw,2.8rem)/1.04 var(--display);max-width:13ch;letter-spacing:-.04em}
+.signature-screen-cta{background:var(--project-accent);border-radius:999px;padding:.7rem 1rem;font-size:.75rem;font-weight:800}
+.signature-open{position:absolute;right:1.2rem;top:1.1rem;z-index:2;color:var(--project-ink);background:rgba(255,255,255,.88);backdrop-filter:blur(8px);border-radius:999px;padding:.55rem .85rem;font-size:.75rem;font-weight:800}
+.signature-stage:focus-visible,.signature-action:focus-visible{outline:3px solid var(--teal);outline-offset:-4px}
+@media(min-width:1000px){.signature-project:nth-child(even){grid-template-columns:minmax(0,1.17fr) minmax(0,.83fr)}.signature-project:nth-child(even) .signature-stage{grid-column:1;grid-row:1;padding-left:0;padding-right:1.5rem}.signature-project:nth-child(even) .signature-intro{grid-column:2;grid-row:1}.signature-project:nth-child(even) .signature-browser{transform:translate(-1rem,1.4rem) rotate(2deg)}.signature-project:nth-child(even) .signature-stage:hover .signature-browser{transform:translate(-.25rem,.5rem) rotate(0)}}
+@media(max-width:999px){.signature-project{grid-template-columns:1fr;min-height:0}.signature-intro{padding:2rem}.signature-intro h3{margin:1.6rem 0 .6rem}.signature-action{margin-top:.2rem}.signature-stage{min-height:350px;padding-top:2rem}.signature-browser{max-width:none}.signature-screen{height:320px}}
+@media(max-width:620px){.signature-projects{gap:1.2rem}.signature-project{border-radius:20px}.signature-intro{padding:1.45rem}.signature-intro h3{font-size:2.3rem}.signature-description{font-size:.93rem}.signature-stage{min-height:260px;padding:2.2rem 0 0 .75rem}.signature-browser{transform:translate(.5rem,.7rem) rotate(-1deg)}.signature-screen{height:270px}.signature-screen-nav{padding:1rem}.signature-screen-nav span{display:none}.signature-screen-copy{padding:2rem 1.1rem}.signature-screen-copy strong{font-size:1.75rem}.signature-open{top:.55rem;right:.55rem}.signature-features{margin:1rem 0}}
+@media(prefers-reduced-motion:reduce){.signature-browser,.signature-action span{transition:none!important}.signature-stage:hover .signature-browser{transform:none}}
 </style>
 </head>
 <body>
@@ -577,19 +616,70 @@ html{scroll-padding-top:88px}
         <div><p class="portfolio-kicker">NOTRE SAVOIR-FAIRE EN IMAGES</p><h2 id="examples-title">Des sites pensés pour <em>de vrais besoins.</em></h2></div>
         <p class="lede">Explorez trois expériences interactives imaginées pour des métiers différents. Chaque détail est conçu autour de ce que leurs visiteurs viennent chercher.</p>
       </div>
-      <div class="examples" aria-label="Trois démonstrations de sites web">
-        <a class="example" href="demos/restaurant.html" style="--e1:#2B1A14;--e3:#E8A13A;--ef:Georgia,serif">
-          <div class="project-meta" aria-hidden="true"><span>01 / 03</span><span>RESTAURATION</span></div><div class="example-shot" aria-hidden="true"><div class="ex-bar"><i></i><i></i><i></i><span>chezmarguerite.ca</span></div><div class="ex-body"><img src="demos/img/resto-salle.webp" width="1400" height="900" alt="" loading="lazy" decoding="async"><strong>Cuisine de saison, au cœur du quartier.</strong><span>Réserver une table</span></div></div>
-          <div class="ex-cap"><b>Restaurant · Chez Marguerite</b><small>Carte de la semaine, réservation en ligne, horaires et plan.</small><span class="ex-link">Explorer le projet <span aria-hidden="true">↗</span></span></div>
-        </a>
-        <a class="example" href="demos/salon.html" style="--e1:#3B1E54;--e3:#E39AC3;--ef:var(--display)">
-          <div class="project-meta" aria-hidden="true"><span>02 / 03</span><span>BEAUTÉ & BIEN-ÊTRE</span></div><div class="example-shot" aria-hidden="true"><div class="ex-bar"><i></i><i></i><i></i><span>studionoa.ca</span></div><div class="ex-body"><img src="demos/img/salon-espace.webp" width="1400" height="900" alt="" loading="lazy" decoding="async"><strong>Coupe, couleur et soins, sur rendez-vous.</strong><span>Prendre rendez-vous</span></div></div>
-          <div class="ex-cap"><b>Salon de coiffure · Studio Noa</b><small>Services et tarifs, galerie photo, prise de rendez-vous en trois étapes.</small><span class="ex-link">Explorer le projet <span aria-hidden="true">↗</span></span></div>
-        </a>
-        <a class="example" href="demos/renovation.html" style="--e1:#1F2A24;--e3:#C9A227;--ef:var(--display)">
-          <div class="project-meta" aria-hidden="true"><span>03 / 03</span><span>RÉNOVATION</span></div><div class="example-shot" aria-hidden="true"><div class="ex-bar"><i></i><i></i><i></i><span>renovationsbelair.ca</span></div><div class="ex-body"><img src="demos/img/reno-cuisine.webp" width="1600" height="1000" alt="" loading="lazy" decoding="async"><strong>Cuisines et salles de bain, clé en main.</strong><span>Demander une estimation</span></div></div>
-          <div class="ex-cap"><b>Rénovation · Rénovations Belair</b><small>Services, réalisations, zones desservies et demande d'estimation.</small><span class="ex-link">Explorer le projet <span aria-hidden="true">↗</span></span></div>
-        </a>
+      <div class="signature-projects" aria-label="Trois démonstrations de sites web">
+        <article class="signature-project signature-restaurant">
+          <div class="signature-intro">
+            <div class="signature-topline"><span>01 / 03</span><span>RESTAURATION</span></div>
+            <h3>Chez Marguerite</h3>
+            <p class="signature-subtitle">L'art de recevoir commence en ligne.</p>
+            <p class="signature-description">Une expérience gourmande qui met la cuisine à l'honneur et simplifie la réservation.</p>
+            <ul class="signature-features"><li>Carte de saison</li><li>Réservation</li><li>Informations pratiques</li></ul>
+            <a class="signature-action" href="demos/restaurant.html">Explorer le site <span aria-hidden="true">↗</span></a>
+          </div>
+          <a class="signature-stage" href="demos/restaurant.html" aria-label="Voir le site de démonstration Chez Marguerite">
+            <div class="signature-browser" aria-hidden="true">
+              <div class="signature-browser-bar"><span class="signature-dots"><i></i><i></i><i></i></span><span class="signature-address">chezmarguerite.ca</span><span class="signature-browser-menu">☰</span></div>
+              <div class="signature-screen">
+                <img src="demos/img/resto-salle.webp" alt="" loading="lazy" decoding="async">
+                <div class="signature-screen-nav"><b>Chez Marguerite</b><span>Découvrir&nbsp; &nbsp; Services&nbsp; &nbsp; Contact</span></div>
+                <div class="signature-screen-copy"><span class="signature-screen-kicker">BIENVENUE CHEZ CHEZ MARGUERITE</span><strong>Une cuisine qui raconte une histoire.</strong><span class="signature-screen-cta">Découvrir la carte <span aria-hidden="true">↗</span></span></div>
+              </div>
+            </div>
+            <span class="signature-open">Voir la démo <span aria-hidden="true">↗</span></span>
+          </a>
+        </article>
+        <article class="signature-project signature-salon">
+          <div class="signature-intro">
+            <div class="signature-topline"><span>02 / 03</span><span>BEAUTÉ & BIEN-ÊTRE</span></div>
+            <h3>Studio Noa</h3>
+            <p class="signature-subtitle">Un univers aussi soigné que ses prestations.</p>
+            <p class="signature-description">Une vitrine expressive pour découvrir les services, les tarifs et prendre rendez-vous.</p>
+            <ul class="signature-features"><li>Prestations</li><li>Galerie</li><li>Rendez-vous</li></ul>
+            <a class="signature-action" href="demos/salon.html">Explorer le site <span aria-hidden="true">↗</span></a>
+          </div>
+          <a class="signature-stage" href="demos/salon.html" aria-label="Voir le site de démonstration Studio Noa">
+            <div class="signature-browser" aria-hidden="true">
+              <div class="signature-browser-bar"><span class="signature-dots"><i></i><i></i><i></i></span><span class="signature-address">studionoa.ca</span><span class="signature-browser-menu">☰</span></div>
+              <div class="signature-screen">
+                <img src="demos/img/salon-espace.webp" alt="" loading="lazy" decoding="async">
+                <div class="signature-screen-nav"><b>Studio Noa</b><span>Découvrir&nbsp; &nbsp; Services&nbsp; &nbsp; Contact</span></div>
+                <div class="signature-screen-copy"><span class="signature-screen-kicker">BIENVENUE CHEZ STUDIO NOA</span><strong>Votre style, notre signature.</strong><span class="signature-screen-cta">Prendre rendez-vous <span aria-hidden="true">↗</span></span></div>
+              </div>
+            </div>
+            <span class="signature-open">Voir la démo <span aria-hidden="true">↗</span></span>
+          </a>
+        </article>
+        <article class="signature-project signature-reno">
+          <div class="signature-intro">
+            <div class="signature-topline"><span>03 / 03</span><span>RÉNOVATION</span></div>
+            <h3>Rénovations Belair</h3>
+            <p class="signature-subtitle">Inspirer confiance dès le premier regard.</p>
+            <p class="signature-description">Une présentation structurée des réalisations, des services et de la demande d'estimation.</p>
+            <ul class="signature-features"><li>Réalisations</li><li>Expertise</li><li>Estimation</li></ul>
+            <a class="signature-action" href="demos/renovation.html">Explorer le site <span aria-hidden="true">↗</span></a>
+          </div>
+          <a class="signature-stage" href="demos/renovation.html" aria-label="Voir le site de démonstration Rénovations Belair">
+            <div class="signature-browser" aria-hidden="true">
+              <div class="signature-browser-bar"><span class="signature-dots"><i></i><i></i><i></i></span><span class="signature-address">renovationsbelair.ca</span><span class="signature-browser-menu">☰</span></div>
+              <div class="signature-screen">
+                <img src="demos/img/reno-cuisine.webp" alt="" loading="lazy" decoding="async">
+                <div class="signature-screen-nav"><b>Rénovations Belair</b><span>Découvrir&nbsp; &nbsp; Services&nbsp; &nbsp; Contact</span></div>
+                <div class="signature-screen-copy"><span class="signature-screen-kicker">BIENVENUE CHEZ RÉNOVATIONS BELAIR</span><strong>Transformons vos espaces.</strong><span class="signature-screen-cta">Voir les réalisations <span aria-hidden="true">↗</span></span></div>
+              </div>
+            </div>
+            <span class="signature-open">Voir la démo <span aria-hidden="true">↗</span></span>
+          </a>
+        </article>
       </div>
       <p class="demo-note">Projets de démonstration pour des entreprises fictives, créés afin de montrer notre approche. Ils ne représentent pas des commandes clients.</p>
     </div>
