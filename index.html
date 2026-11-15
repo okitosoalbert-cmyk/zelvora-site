@@ -349,6 +349,14 @@ footer{background:var(--teal-deep);color:#CFE5E1;padding:2.5rem 0}
   @media (hover:hover) and (pointer:fine) {.preview:hover .browser {transform:translateY(-5px)}}
 }
 
+/* UI UX Pro Max audit: accessible touch targets and gentle warmth */
+@media (pointer:coarse){
+ .chip,.nav a,.btn,summary{min-height:44px}
+ .chip{display:inline-flex;align-items:center;justify-content:center}
+}
+@media (prefers-reduced-motion:no-preference){
+ .example-shot img{will-change:auto}
+}
 /* Warm, restrained refinement: visual polish without spectacle */
 @media(prefers-reduced-motion:no-preference){
  .preview .browser{transition:box-shadow .35s ease,transform .35s cubic-bezier(.2,.7,.2,1)}
@@ -728,6 +736,7 @@ footer{background:var(--teal-deep);color:#CFE5E1;padding:2.5rem 0}
     [["f-name"],["f-email"],["f-msg"]].forEach(function(id){
       var el = document.getElementById(id[0]);
       var bad = !el.checkValidity() || !el.value.trim();
+      if(bad){el.setAttribute("aria-describedby",el.id==="f-name"?"e-name":el.id==="f-email"?"e-email":"e-msg");}
       el.closest(".field").classList.toggle("invalid", bad);
       el.setAttribute("aria-invalid", bad ? "true" : "false");
       if(bad && ok){ el.focus(); ok = false; }
