@@ -348,6 +348,23 @@ footer{background:var(--teal-deep);color:#CFE5E1;padding:2.5rem 0}
   .browser {transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s ease}
   @media (hover:hover) and (pointer:fine) {.preview:hover .browser {transform:translateY(-5px)}}
 }
+
+/* Immersive interaction layer: retains Claude's visual identity */
+@media (prefers-reduced-motion: no-preference) {
+ .preview{perspective:1200px;perspective-origin:50% 50%}
+ .preview .browser{transform:rotateX(var(--zv-tilt-x,0deg)) rotateY(var(--zv-tilt-y,0deg)) translateY(var(--zv-lift,0px));transform-style:preserve-3d;transition:transform .22s ease-out,box-shadow .3s ease;will-change:transform;box-shadow:0 20px 50px rgba(0,0,0,.22),0 0 0 1px rgba(255,255,255,.15)}
+ .preview:hover .browser{--zv-lift:-8px;box-shadow:0 35px 65px rgba(0,0,0,.32),0 0 0 1px rgba(255,255,255,.2)}
+ .preview .browser.zv-switching .mock{animation:zv-switch .48s cubic-bezier(.2,.7,.2,1) both}
+ .preview .browser.zv-switching #mock-img{animation:zv-image .55s cubic-bezier(.2,.7,.2,1) both}
+ @keyframes zv-switch{from{opacity:.62;filter:saturate(.7)}to{opacity:1;filter:saturate(1)}}
+ @keyframes zv-image{from{transform:scale(1.075)}to{transform:scale(1)}}
+ .chip{transition:transform .22s ease,background-color .22s ease,border-color .22s ease}
+ .chip:hover{transform:translateY(-3px)}
+ .btn{transition:transform .22s ease,box-shadow .22s ease,background-color .22s ease,color .22s ease}
+ .btn:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(0,0,0,.16)}
+ .service,.plan,.example-card{transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+ @media(hover:hover) and (pointer:fine){.service:hover,.plan:hover,.example-card:hover{transform:translateY(-6px)}}
+}
 </style>
 </head>
 <body>
@@ -751,6 +768,35 @@ footer{background:var(--teal-deep);color:#CFE5E1;padding:2.5rem 0}
     entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add('zv-visible');observer.unobserve(entry.target)}});
   },{threshold:0.08,rootMargin:'0px 0px 30px 0px'});
   targets.forEach(function(el){observer.observe(el)});
+})();
+</script>
+
+<script>
+/* Pointer-responsive 3D browser preview; no dependencies or changes to business logic. */
+(function(){
+ var preview=document.querySelector('.hero .preview');
+ if(!preview || !window.matchMedia('(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)').matches)return;
+ var browser=preview.querySelector('.browser');if(!browser)return;
+ var frame=0,x=0,y=0;
+ preview.addEventListener('pointermove',function(e){
+  var rect=browser.getBoundingClientRect();
+  var cx=rect.left+rect.width/2,cy=rect.top+rect.height/2;
+  x=Math.max(-1,Math.min(1,(e.clientX-cx)/(rect.width/2)));
+  y=Math.max(-1,Math.min(1,(e.clientY-cy)/(rect.height/2)));
+  if(frame)return;
+  frame=requestAnimationFrame(function(){browser.style.setProperty('--zv-tilt-x',(-y*7).toFixed(2)+'deg');browser.style.setProperty('--zv-tilt-y',(x*9).toFixed(2)+'deg');frame=0;});
+ });
+ preview.addEventListener('pointerleave',function(){
+  if(frame){cancelAnimationFrame(frame);frame=0}
+  browser.style.setProperty('--zv-tilt-x','0deg');browser.style.setProperty('--zv-tilt-y','0deg');
+ });
+ var chips=preview.querySelectorAll('.chip');
+ chips.forEach(function(chip){chip.addEventListener('click',function(){
+  browser.classList.remove('zv-switching');
+  void browser.offsetWidth;
+  browser.classList.add('zv-switching');
+ })});
+ browser.addEventListener('animationend',function(){browser.classList.remove('zv-switching')});
 })();
 </script>
 </body>
