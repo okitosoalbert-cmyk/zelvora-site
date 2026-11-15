@@ -13,9 +13,9 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Zelvora : votre entreprise mérite un vrai site web. Sites vitrines à prix fixe, Canada et international.">
-<link rel="icon" href="/logo.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:image" content="https://zelvora-enterprise.netlify.app/og.png">
 <meta property="og:url" content="https://zelvora-enterprise.netlify.app/">
 <meta name="twitter:card" content="summary_large_image">
@@ -411,6 +411,32 @@ footer{background:var(--teal-deep);color:#CFE5E1;padding:2.5rem 0}
 @media (max-width:860px){.examples{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:620px){.hero{padding-top:3rem}.hero h1{font-size:clamp(2.85rem,12vw,4.2rem)}.hero-actions .btn{width:100%}.hero-facts{gap:1rem}.hero-facts li{flex:1 1 40%}.examples{grid-template-columns:1fr}.example{padding:8px 8px 16px}.examples-sec .section-head{gap:1rem}.examples-sec .section-head h2{font-size:clamp(2rem,9vw,2.8rem)}}
 @media (prefers-reduced-motion:reduce){.example,.chip{transition:none}}
+
+/* Visual audit refinement: balanced hero, realistic portfolio previews, local-file-safe assets */
+@media (min-width:901px){
+  .hero-grid{align-items:center;gap:clamp(2rem,4vw,4rem)}
+  .hero{padding-top:3.5rem}
+  .hero-copy{padding-bottom:3.5rem}
+  .hero h1{font-size:clamp(3rem,5.2vw,5rem);max-width:13ch}
+  .preview{padding-top:0;align-self:center;transform:translateY(1.25rem)}
+  .browser{border-radius:18px;overflow:hidden}
+  .mock{aspect-ratio:5/4}
+}
+@media (min-width:1100px){
+  .hero-grid{grid-template-columns:minmax(0,1.02fr) minmax(0,1fr)}
+}
+.example-shot{isolation:isolate}
+.ex-body{background:var(--e1)}
+.ex-body img{z-index:0;object-position:center;filter:saturate(.92)}
+.ex-body::after{z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.04) 0%,rgba(0,0,0,.1) 35%,rgba(0,0,0,.78) 100%)}
+.ex-body strong,.ex-body span{z-index:2}
+.ex-body strong{text-shadow:0 2px 16px rgba(0,0,0,.38)}
+@media (max-width:620px){
+  .hero-grid{gap:2rem}
+  .hero h1{font-size:clamp(2.65rem,11vw,4rem)}
+  .preview{transform:none}
+  .examples-sec{padding-bottom:4rem}
+}
 </style>
 </head>
 <body>
@@ -464,11 +490,11 @@ footer{background:var(--teal-deep);color:#CFE5E1;padding:2.5rem 0}
           <button class="chip" type="button" aria-pressed="false" data-kind="reno">Rénovation</button>
         </div>
         <p class="sr-only" id="preview-status" aria-live="polite"></p>
-        <a class="preview-link" id="mock-link" href="/demos/restaurant.html">Visiter la démo Chez Marguerite →</a>
+        <a class="preview-link" id="mock-link" href="demos/restaurant.html">Visiter la démo Chez Marguerite →</a>
         <div class="browser" aria-hidden="true">
           <div class="browser-bar"><i></i><i></i><i></i><span id="mock-url">chezmarguerite.ca</span></div>
           <div class="mock" id="mock">
-            <img id="mock-img" src="/demos/img/resto-salle.webp" width="1400" height="900" alt="" decoding="async">
+            <img id="mock-img" src="demos/img/resto-salle.webp" width="1400" height="900" alt="" decoding="async">
             <div class="mock-nav"><span id="mock-name">Chez Marguerite</span><em><span>La carte</span><span>La cheffe</span><span>Horaires</span></em></div>
             <div class="mock-hero">
               <p class="mock-h" id="mock-title">Cuisine de saison, au cœur du quartier.</p>
@@ -515,16 +541,16 @@ footer{background:var(--teal-deep);color:#CFE5E1;padding:2.5rem 0}
         <p class="lede">Explorez trois expériences interactives imaginées pour des métiers différents. Chaque détail est conçu autour de ce que leurs visiteurs viennent chercher.</p>
       </div>
       <div class="examples" aria-label="Trois démonstrations de sites web">
-        <a class="example" href="/demos/restaurant.html" style="--e1:#2B1A14;--e3:#E8A13A;--ef:Georgia,serif">
-          <div class="example-shot" aria-hidden="true"><div class="ex-bar"><i></i><i></i><i></i><span>chezmarguerite.ca</span></div><div class="ex-body"><img src="/demos/img/resto-salle.webp" width="1400" height="900" alt="" loading="lazy" decoding="async"><strong>Cuisine de saison, au cœur du quartier.</strong><span>Réserver une table</span></div></div>
+        <a class="example" href="demos/restaurant.html" style="--e1:#2B1A14;--e3:#E8A13A;--ef:Georgia,serif">
+          <div class="example-shot" aria-hidden="true"><div class="ex-bar"><i></i><i></i><i></i><span>chezmarguerite.ca</span></div><div class="ex-body"><img src="demos/img/resto-salle.webp" width="1400" height="900" alt="" loading="lazy" decoding="async"><strong>Cuisine de saison, au cœur du quartier.</strong><span>Réserver une table</span></div></div>
           <div class="ex-cap"><b>Restaurant · Chez Marguerite</b><small>Carte de la semaine, réservation en ligne, horaires et plan.</small><span class="ex-link">Explorer le projet <span aria-hidden="true">↗</span></span></div>
         </a>
-        <a class="example" href="/demos/salon.html" style="--e1:#3B1E54;--e3:#E39AC3;--ef:var(--display)">
-          <div class="example-shot" aria-hidden="true"><div class="ex-bar"><i></i><i></i><i></i><span>studionoa.ca</span></div><div class="ex-body"><img src="/demos/img/salon-espace.webp" width="1400" height="900" alt="" loading="lazy" decoding="async"><strong>Coupe, couleur et soins, sur rendez-vous.</strong><span>Prendre rendez-vous</span></div></div>
+        <a class="example" href="demos/salon.html" style="--e1:#3B1E54;--e3:#E39AC3;--ef:var(--display)">
+          <div class="example-shot" aria-hidden="true"><div class="ex-bar"><i></i><i></i><i></i><span>studionoa.ca</span></div><div class="ex-body"><img src="demos/img/salon-espace.webp" width="1400" height="900" alt="" loading="lazy" decoding="async"><strong>Coupe, couleur et soins, sur rendez-vous.</strong><span>Prendre rendez-vous</span></div></div>
           <div class="ex-cap"><b>Salon de coiffure · Studio Noa</b><small>Services et tarifs, galerie photo, prise de rendez-vous en trois étapes.</small><span class="ex-link">Explorer le projet <span aria-hidden="true">↗</span></span></div>
         </a>
-        <a class="example" href="/demos/renovation.html" style="--e1:#1F2A24;--e3:#C9A227;--ef:var(--display)">
-          <div class="example-shot" aria-hidden="true"><div class="ex-bar"><i></i><i></i><i></i><span>renovationsbelair.ca</span></div><div class="ex-body"><img src="/demos/img/reno-cuisine.webp" width="1600" height="1000" alt="" loading="lazy" decoding="async"><strong>Cuisines et salles de bain, clé en main.</strong><span>Demander une estimation</span></div></div>
+        <a class="example" href="demos/renovation.html" style="--e1:#1F2A24;--e3:#C9A227;--ef:var(--display)">
+          <div class="example-shot" aria-hidden="true"><div class="ex-bar"><i></i><i></i><i></i><span>renovationsbelair.ca</span></div><div class="ex-body"><img src="demos/img/reno-cuisine.webp" width="1600" height="1000" alt="" loading="lazy" decoding="async"><strong>Cuisines et salles de bain, clé en main.</strong><span>Demander une estimation</span></div></div>
           <div class="ex-cap"><b>Rénovation · Rénovations Belair</b><small>Services, réalisations, zones desservies et demande d'estimation.</small><span class="ex-link">Explorer le projet <span aria-hidden="true">↗</span></span></div>
         </a>
       </div>
@@ -704,9 +730,9 @@ footer{background:var(--teal-deep);color:#CFE5E1;padding:2.5rem 0}
   // Business preview switcher
   var display = '"Bricolage Grotesque", system-ui, sans-serif';
   var kinds = {
-    resto:{url:"chezmarguerite.ca",name:"Chez Marguerite",title:"Cuisine de saison, au cœur du quartier.",text:"Produits du marché et carte qui change chaque semaine.",cta:"Réserver une table",c1:"#2B1A14",c3:"#E8A13A",font:"Georgia, serif",img:"/demos/img/resto-salle.webp",page:"/demos/restaurant.html",links:["La carte","La cheffe","Horaires"]},
-    salon:{url:"studionoa.ca",name:"Studio Noa",title:"Coupe, couleur et soins, sur rendez-vous.",text:"Choisissez votre service et votre heure en ligne.",cta:"Prendre rendez-vous",c1:"#3B1E54",c3:"#E39AC3",font:display,img:"/demos/img/salon-espace.webp",page:"/demos/salon.html",links:["Tarifs","Galerie","Horaires"]},
-    reno:{url:"renovationsbelair.ca",name:"Rénovations Belair",title:"Cuisines et salles de bain, clé en main.",text:"Estimation gratuite à domicile. Travaux garantis.",cta:"Demander une estimation",c1:"#1F2A24",c3:"#C9A227",font:display,img:"/demos/img/reno-cuisine.webp",page:"/demos/renovation.html",links:["Services","Réalisations","Méthode"]}
+    resto:{url:"chezmarguerite.ca",name:"Chez Marguerite",title:"Cuisine de saison, au cœur du quartier.",text:"Produits du marché et carte qui change chaque semaine.",cta:"Réserver une table",c1:"#2B1A14",c3:"#E8A13A",font:"Georgia, serif",img:"demos/img/resto-salle.webp",page:"demos/restaurant.html",links:["La carte","La cheffe","Horaires"]},
+    salon:{url:"studionoa.ca",name:"Studio Noa",title:"Coupe, couleur et soins, sur rendez-vous.",text:"Choisissez votre service et votre heure en ligne.",cta:"Prendre rendez-vous",c1:"#3B1E54",c3:"#E39AC3",font:display,img:"demos/img/salon-espace.webp",page:"demos/salon.html",links:["Tarifs","Galerie","Horaires"]},
+    reno:{url:"renovationsbelair.ca",name:"Rénovations Belair",title:"Cuisines et salles de bain, clé en main.",text:"Estimation gratuite à domicile. Travaux garantis.",cta:"Demander une estimation",c1:"#1F2A24",c3:"#C9A227",font:display,img:"demos/img/reno-cuisine.webp",page:"demos/renovation.html",links:["Services","Réalisations","Méthode"]}
   };
   var mock = document.getElementById("mock");
   var chips = document.querySelectorAll(".chip");
