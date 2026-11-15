@@ -104,6 +104,30 @@ form .btn-gold:focus-visible{outline-color:var(--forest)}
 .site-foot{background:#141B17;color:#C9D2CB}
 .site-foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;padding:2rem 0}
 .site-foot b{color:#fff}
+
+/* Zelvora immersive narrative: progressive enhancement, not scroll-jacking. */
+.zv-story{background:#211b20;color:#fff;padding:clamp(5rem,8vw,8rem) 0}
+.zv-story-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(2rem,6vw,6rem);align-items:start}
+.zv-story-eyebrow{color:#e8bece;letter-spacing:.18em;text-transform:uppercase;font-size:.8rem;font-weight:700}
+.zv-story-copy>h2{color:#fff;font-size:clamp(2.8rem,6vw,6rem);font-weight:400;letter-spacing:-.04em;line-height:1.03;margin:1.5rem 0 2.6rem}
+.zv-story-step{min-height:54vh;display:flex;flex-direction:column;justify-content:center;padding:2rem 0;border-top:1px solid rgba(255,255,255,.25);opacity:.55;transition:opacity .4s ease}
+.zv-story-step.is-active{opacity:1}
+.zv-story-step>span{color:#e8bece;font-size:.76rem;letter-spacing:.16em;font-weight:700;margin-bottom:1rem}
+.zv-story-step h3{font-size:clamp(1.9rem,3.2vw,3.2rem);font-weight:500;line-height:1.13;letter-spacing:-.025em;margin:0}
+.zv-story-step p{color:#eee5e8;font-size:1.07rem;line-height:1.65;margin:1rem 0 0;max-width:38ch}
+.zv-story-step a{color:#fff;text-underline-offset:6px;margin-top:1.3rem;font-weight:700;align-self:start}
+.zv-story-visual{position:sticky;top:6rem;height:min(73vh,680px);overflow:hidden;border-radius:5px;background:#3b2c36}
+.zv-story-visual img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .65s ease,transform 1.2s ease}
+.zv-story-visual img.is-active{opacity:1;transform:scale(1)}
+.zv-story-meter{position:absolute;top:0;left:0;width:33.333%;height:4px;background:#e8bece;z-index:2;transition:transform .3s ease}
+.renovation-motion{background:#17251e}.renovation-motion .zv-story-eyebrow,.renovation-motion .zv-story-step>span{color:#d7c08b}.renovation-motion .zv-story-meter{background:#d7c08b}.renovation-motion .zv-story-visual{background:#2b3a30}
+@media(max-width:860px){.zv-story-grid{display:flex;flex-direction:column}.zv-story-visual{position:relative;top:auto;height:auto;aspect-ratio:4/3;order:-1;width:100%}.zv-story-visual img:not(:first-of-type){display:none}.zv-story-step{min-height:auto;opacity:1;padding:1.9rem 0}.zv-story-copy>h2{margin-top:1rem}.zv-story-step h3{font-size:clamp(1.8rem,6vw,2.5rem)}}
+@media(prefers-reduced-motion:reduce){.zv-story-visual img,.zv-story-step,.zv-story-meter{transition:none!important}}
+@media(prefers-reduced-motion:no-preference){
+ .hero h1,.hero .lead,.hero .hero-actions{animation:zv-enter .8s cubic-bezier(.2,.72,.2,1) both}
+ .hero .lead{animation-delay:.13s}.hero .hero-actions{animation-delay:.25s}
+ @keyframes zv-enter{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
+}
 </style>
 </head>
 <body>
@@ -153,6 +177,16 @@ form .btn-gold:focus-visible{outline-color:var(--forest)}
     </div>
   </section>
 
+<section class="zv-story renovation-motion" aria-labelledby="zv-story-heading"><div class="wrap zv-story-grid">
+ <div class="zv-story-copy"><p class="zv-story-eyebrow">Rénovations Belair / Notre savoir-faire</p><h2 id="zv-story-heading">Des espaces.<br>Une nouvelle vie.</h2>
+ <article class="zv-story-step is-active" data-chapter="0"><span>01 / LA VISION</span><h3>Imaginez la pièce autrement.</h3><p>Des volumes repensés, plus de lumière et des matières choisies pour durer.</p></article>
+<article class="zv-story-step" data-chapter="1"><span>02 / LE DÉTAIL</span><h3>Chaque finition compte.</h3><p>Cuisine, salle de bain ou espace de vie : le dessin et les matériaux servent votre quotidien.</p></article>
+<article class="zv-story-step" data-chapter="2"><span>03 / LA MÉTHODE</span><h3>Un projet sans zones d’ombre.</h3><p>Un seul interlocuteur, des étapes claires et une estimation avant de commencer.</p><a href="#estimation">Demander une estimation ↗</a></article>
+ </div><div class="zv-story-visual" aria-hidden="true"><div class="zv-story-meter"></div>
+ <img class="is-active" src="/demos/img/reno-cuisine.webp" loading="lazy" decoding="async" alt="">
+<img src="/demos/img/reno-sdb.webp" loading="lazy" decoding="async" alt="">
+<img src="/demos/img/reno-chantier.webp" loading="lazy" decoding="async" alt="">
+ </div></div></section>
   <section id="services" aria-labelledby="t-svc">
     <div class="wrap">
       <p class="over">Ce qu'on fait</p>
@@ -238,5 +272,29 @@ document.querySelectorAll(".demo-form").forEach(function(f){
   f.addEventListener("submit", function(e){ e.preventDefault(); var m = f.querySelector(".demo-msg"); m.classList.add("show"); m.focus(); });
 });
 </script>
+<script>(function(){
+ var steps=Array.from(document.querySelectorAll('.zv-story-step'));
+ var images=Array.from(document.querySelectorAll('.zv-story-visual img'));
+ var meter=document.querySelector('.zv-story-meter');
+ if(steps.length!==3||images.length!==3||!window.requestAnimationFrame)return;
+ var mobile=matchMedia('(max-width:860px)'), reduced=matchMedia('(prefers-reduced-motion: reduce)'),ticking=false;
+ function clamp(n){return Math.max(0,Math.min(1,n))}
+ function render(){
+  ticking=false;
+  if(mobile.matches||reduced.matches){images.forEach(function(im,i){im.style.opacity='';im.style.transform='';im.classList.toggle('is-active',i===0)});steps.forEach(function(el){el.classList.add('is-active')});if(meter)meter.style.transform='';return}
+  var mid=innerHeight*.52;
+  var pts=steps.map(function(el){var b=el.getBoundingClientRect();return b.top+b.height/2});
+  var ratio=clamp((mid-pts[0])/Math.max(1,pts[2]-pts[0]))*2;
+  var base=Math.min(1,Math.floor(ratio)),mix=ratio-base,weights=[0,0,0];
+  weights[base]=1-mix;weights[base+1]=mix;
+  images.forEach(function(im,i){im.style.opacity=String(weights[i]);im.style.transform='scale('+(1.06-weights[i]*.06).toFixed(3)+')';im.classList.toggle('is-active',weights[i]>.5)});
+  steps.forEach(function(el,i){el.classList.toggle('is-active',Math.abs(i-ratio)<.65)});
+  if(meter)meter.style.transform='translateX('+(ratio*100).toFixed(2)+'%)';
+ }
+ function request(){if(!ticking){ticking=true;requestAnimationFrame(render)}}
+ addEventListener('scroll',request,{passive:true});addEventListener('resize',request,{passive:true});
+ if(mobile.addEventListener)mobile.addEventListener('change',request);if(reduced.addEventListener)reduced.addEventListener('change',request);
+ request();
+})();</script>
 </body>
 </html>
