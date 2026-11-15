@@ -437,6 +437,43 @@ footer{background:var(--teal-deep);color:#CFE5E1;padding:2.5rem 0}
   .preview{transform:none}
   .examples-sec{padding-bottom:4rem}
 }
+
+/* Zelvora Signature — editorial hierarchy and craft details */
+:root{--signature-ink:#122c2b}
+html{scroll-padding-top:88px}
+.hero{isolation:isolate}
+.hero::after{content:"";position:absolute;pointer-events:none;width:min(38vw,460px);aspect-ratio:1;right:-10%;top:-25%;border:1px solid rgba(255,255,255,.12);border-radius:50%;box-shadow:0 0 0 75px rgba(255,255,255,.025),0 0 0 150px rgba(255,255,255,.018);z-index:-1}
+.hero-copy{position:relative;z-index:1}
+.hero h1{text-wrap:balance}
+.hero-highlight{background:linear-gradient(110deg,#ffd45a 0%,#ffc83d 60%,#f9b725 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-actions .btn-primary{box-shadow:0 8px 25px rgba(0,0,0,.13)}
+.preview{z-index:1}
+.browser{outline:1px solid rgba(255,255,255,.1);outline-offset:7px}
+.preview-link{display:inline-flex;align-items:center;min-height:34px}
+.project-meta{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:.25rem .55rem .8rem;color:var(--teal);font-size:.68rem;font-weight:800;letter-spacing:.13em}
+.project-meta span:first-child{font-variant-numeric:tabular-nums;opacity:.65}
+.example{position:relative}
+.example:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
+.example-shot{box-shadow:0 4px 15px rgba(0,0,0,.06)}
+.example .ex-body{aspect-ratio:4/3.05}
+.example .ex-body strong{font-size:clamp(1.3rem,1.8vw,1.65rem);line-height:1.12}
+.examples-sec .section-head{position:relative}
+.examples-sec .section-head::after{content:"";position:absolute;left:0;bottom:-1.3rem;width:58px;height:3px;background:var(--sun);border-radius:3px}
+.demo-note{font-size:.9rem}
+@media (hover:hover) and (pointer:fine){
+ .example .ex-body img{transition:transform .65s cubic-bezier(.2,.75,.2,1),filter .4s}
+ .example:hover .ex-body img{transform:scale(1.055);filter:saturate(1.06)}
+ .hero-actions .btn-primary:hover{box-shadow:0 12px 30px rgba(0,0,0,.2);transform:translateY(-2px)}
+}
+@media (max-width:900px){.hero::after{width:55vw;right:-25%;top:0}.browser{outline-offset:4px}}
+@media (max-width:620px){
+ .hero::after{display:none}
+ .hero h1{text-wrap:pretty}
+ .project-meta{font-size:.65rem}
+ .examples-sec .section-head::after{bottom:-.6rem}
+ .hero-facts strong{font-size:1.06rem}
+}
+@media (prefers-reduced-motion:reduce){.example .ex-body img,.hero-actions .btn-primary{transition:none!important;transform:none!important}}
 </style>
 </head>
 <body>
@@ -542,15 +579,15 @@ footer{background:var(--teal-deep);color:#CFE5E1;padding:2.5rem 0}
       </div>
       <div class="examples" aria-label="Trois démonstrations de sites web">
         <a class="example" href="demos/restaurant.html" style="--e1:#2B1A14;--e3:#E8A13A;--ef:Georgia,serif">
-          <div class="example-shot" aria-hidden="true"><div class="ex-bar"><i></i><i></i><i></i><span>chezmarguerite.ca</span></div><div class="ex-body"><img src="demos/img/resto-salle.webp" width="1400" height="900" alt="" loading="lazy" decoding="async"><strong>Cuisine de saison, au cœur du quartier.</strong><span>Réserver une table</span></div></div>
+          <div class="project-meta" aria-hidden="true"><span>01 / 03</span><span>RESTAURATION</span></div><div class="example-shot" aria-hidden="true"><div class="ex-bar"><i></i><i></i><i></i><span>chezmarguerite.ca</span></div><div class="ex-body"><img src="demos/img/resto-salle.webp" width="1400" height="900" alt="" loading="lazy" decoding="async"><strong>Cuisine de saison, au cœur du quartier.</strong><span>Réserver une table</span></div></div>
           <div class="ex-cap"><b>Restaurant · Chez Marguerite</b><small>Carte de la semaine, réservation en ligne, horaires et plan.</small><span class="ex-link">Explorer le projet <span aria-hidden="true">↗</span></span></div>
         </a>
         <a class="example" href="demos/salon.html" style="--e1:#3B1E54;--e3:#E39AC3;--ef:var(--display)">
-          <div class="example-shot" aria-hidden="true"><div class="ex-bar"><i></i><i></i><i></i><span>studionoa.ca</span></div><div class="ex-body"><img src="demos/img/salon-espace.webp" width="1400" height="900" alt="" loading="lazy" decoding="async"><strong>Coupe, couleur et soins, sur rendez-vous.</strong><span>Prendre rendez-vous</span></div></div>
+          <div class="project-meta" aria-hidden="true"><span>02 / 03</span><span>BEAUTÉ & BIEN-ÊTRE</span></div><div class="example-shot" aria-hidden="true"><div class="ex-bar"><i></i><i></i><i></i><span>studionoa.ca</span></div><div class="ex-body"><img src="demos/img/salon-espace.webp" width="1400" height="900" alt="" loading="lazy" decoding="async"><strong>Coupe, couleur et soins, sur rendez-vous.</strong><span>Prendre rendez-vous</span></div></div>
           <div class="ex-cap"><b>Salon de coiffure · Studio Noa</b><small>Services et tarifs, galerie photo, prise de rendez-vous en trois étapes.</small><span class="ex-link">Explorer le projet <span aria-hidden="true">↗</span></span></div>
         </a>
         <a class="example" href="demos/renovation.html" style="--e1:#1F2A24;--e3:#C9A227;--ef:var(--display)">
-          <div class="example-shot" aria-hidden="true"><div class="ex-bar"><i></i><i></i><i></i><span>renovationsbelair.ca</span></div><div class="ex-body"><img src="demos/img/reno-cuisine.webp" width="1600" height="1000" alt="" loading="lazy" decoding="async"><strong>Cuisines et salles de bain, clé en main.</strong><span>Demander une estimation</span></div></div>
+          <div class="project-meta" aria-hidden="true"><span>03 / 03</span><span>RÉNOVATION</span></div><div class="example-shot" aria-hidden="true"><div class="ex-bar"><i></i><i></i><i></i><span>renovationsbelair.ca</span></div><div class="ex-body"><img src="demos/img/reno-cuisine.webp" width="1600" height="1000" alt="" loading="lazy" decoding="async"><strong>Cuisines et salles de bain, clé en main.</strong><span>Demander une estimation</span></div></div>
           <div class="ex-cap"><b>Rénovation · Rénovations Belair</b><small>Services, réalisations, zones desservies et demande d'estimation.</small><span class="ex-link">Explorer le projet <span aria-hidden="true">↗</span></span></div>
         </a>
       </div>
