@@ -330,6 +330,24 @@ button[disabled]{opacity:.7;cursor:progress}
 footer{background:var(--teal-deep);color:#CFE5E1;padding:2.5rem 0}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;align-items:center}
 .foot a{color:#fff}
+
+/* Zelvora motion layer — original design, layout and colors preserved */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy > .eyebrow {animation: zv-enter .65s .06s both}
+  .hero-copy > h1 {animation: zv-enter .8s .15s both}
+  .hero-copy > .lede {animation: zv-enter .8s .25s both}
+  .hero-actions {animation: zv-enter .8s .34s both}
+  .hero-facts {animation: zv-enter .8s .42s both}
+  .hero .preview {animation: zv-enter .9s .22s both}
+  @keyframes zv-enter {from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+  .zv-motion-ready .zv-reveal {opacity:0;transform:translateY(24px);transition:opacity .72s ease,transform .72s cubic-bezier(.2,.7,.2,1)}
+  .zv-motion-ready .zv-reveal.zv-visible {opacity:1;transform:translateY(0)}
+  .zv-motion-ready .zv-reveal:nth-child(2) {transition-delay:70ms}
+  .zv-motion-ready .zv-reveal:nth-child(3) {transition-delay:130ms}
+  .zv-motion-ready .zv-reveal:nth-child(4) {transition-delay:190ms}
+  .browser {transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s ease}
+  @media (hover:hover) and (pointer:fine) {.preview:hover .browser {transform:translateY(-5px)}}
+}
 </style>
 </head>
 <body>
@@ -718,6 +736,21 @@ footer{background:var(--teal-deep);color:#CFE5E1;padding:2.5rem 0}
   }
 
   document.getElementById("year").textContent = new Date().getFullYear();
+})();
+</script>
+
+<script>
+/* Progressive enhancement: content remains visible without JS or IntersectionObserver. */
+(function(){
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  var targets=document.querySelectorAll('#services .section-head, #services .service, #exemples .section-head, #exemples article, #forfaits .section-head, #forfaits .plan, #demarche .section-head, #demarche article, #faq .section-head, #faq details, #contact .section-head');
+  if (!targets.length) return;
+  targets.forEach(function(el){el.classList.add('zv-reveal')});
+  document.documentElement.classList.add('zv-motion-ready');
+  var observer=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add('zv-visible');observer.unobserve(entry.target)}});
+  },{threshold:0.08,rootMargin:'0px 0px 30px 0px'});
+  targets.forEach(function(el){observer.observe(el)});
 })();
 </script>
 </body>
