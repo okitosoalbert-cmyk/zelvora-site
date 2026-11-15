@@ -366,33 +366,6 @@ footer{background:var(--teal-deep);color:#CFE5E1;padding:2.5rem 0}
  @media(hover:hover) and (pointer:fine){.service:hover,.plan:hover,.example-card:hover{transform:translateY(-6px)}}
 }
 
-/* Single-laptop cinematic scroll section */
-.zv-cinema{height:280vh;position:relative;background:#0a171c;color:#fff;isolation:isolate}
-.zv-cinema-sticky{height:100svh;min-height:550px;position:sticky;top:0;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(ellipse at 50% 64%,#16423f 0%,#0e282b 46%,#0a171c 85%)}
-.zv-cinema-head{position:absolute;z-index:4;top:clamp(48px,8vh,95px);left:20px;right:20px;text-align:center;transform:translateY(calc(var(--zv-progress,0)*-70px));opacity:calc(1 - var(--zv-progress,0)*1.35);pointer-events:none}
-.zv-cinema-kicker{font-size:.7rem;letter-spacing:.25em;font-weight:700;color:#8fd6c9;margin:0 0 16px}
-.zv-cinema-head h2{font:800 clamp(2.7rem,6.5vw,6.2rem)/.98 var(--display);letter-spacing:-.055em;color:#fff;margin:0}
-.zv-cinema-head h2 span{color:#8de1ce}
-.zv-cinema-head>p:last-child{font-size:clamp(.9rem,1.4vw,1.15rem);color:#b5c9c6;margin:18px 0 0}
-.zv-laptop-stage{position:relative;width:min(850px,86vw);margin-top:clamp(125px,18vh,200px);transform:translateY(calc((1 - var(--zv-progress,0))*65px)) scale(calc(.68 + var(--zv-progress,0)*1.9));transform-origin:center 54%;will-change:transform}
-.zv-laptop{position:relative;width:100%;filter:drop-shadow(0 35px 50px #0009)}
-.zv-laptop-display{position:relative;width:86%;margin:auto;background:#111b22;border:clamp(5px,.8vw,9px) solid #2b353c;border-radius:15px 15px 5px 5px;aspect-ratio:16/10;overflow:hidden;box-shadow:inset 0 0 0 1px #879ba344}
-.zv-laptop-camera{position:absolute;z-index:3;top:3px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:#5c7b88}
-.zv-laptop-screen{height:100%;position:relative;overflow:hidden;background:radial-gradient(circle at 78% 50%,#28796f 0%,#114544 38%,#08272f 85%);color:white;isolation:isolate}
-.zv-site-nav{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:4% 6%;font-size:clamp(7px,1vw,12px);letter-spacing:.12em}
-.zv-site-nav strong{font:800 clamp(14px,2vw,25px) var(--display);letter-spacing:-.04em}.zv-site-nav strong span{color:#b2f0ce}
-.zv-site-content{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;height:70%;padding:0 9%}
-.zv-site-content p{font-size:clamp(7px,1vw,12px);letter-spacing:.19em;font-weight:700;color:#c1e7de}
-.zv-site-content strong{font:800 clamp(36px,7vw,90px)/.95 var(--display);letter-spacing:-.07em;margin:18px 0}
-.zv-site-content strong em{font-style:normal;color:#a6efdb}
-.zv-site-content>span{font-size:clamp(7px,1vw,12px);font-weight:700;letter-spacing:.11em}
-.zv-site-orb{position:absolute;right:-10%;top:18%;width:55%;aspect-ratio:1;border-radius:50%;border:clamp(35px,8vw,100px) solid #a8f8d41c;box-shadow:0 0 110px #61f0b82b}
-.zv-laptop-base{position:relative;height:clamp(9px,1.6vw,18px);width:100%;background:linear-gradient(#d2d8d8,#85969b 45%,#354b52);border-radius:3px 3px 45% 45%/3px 3px 85% 85%;box-shadow:0 7px 16px #0007}
-.zv-laptop-notch{width:13%;height:35%;background:#64767d;margin:auto;border-radius:0 0 12px 12px}
-.zv-cinema-bottom{position:absolute;bottom:clamp(25px,5vh,55px);left:50%;transform:translateX(-50%);width:min(490px,80vw);display:flex;align-items:center;gap:20px;font-size:10px;letter-spacing:.12em;color:#9dc4be;font-weight:700}
-.zv-progress{height:2px;background:#ffffff36;flex:1}.zv-progress span{display:block;height:100%;width:calc(var(--zv-progress,0)*100%);background:#a5f2da}
-@media(max-width:650px){.zv-cinema{height:230vh}.zv-cinema-sticky{min-height:500px}.zv-cinema-head{top:10vh}.zv-laptop-stage{width:94vw;margin-top:12vh;transform:translateY(calc((1 - var(--zv-progress,0))*45px)) scale(calc(.8 + var(--zv-progress,0)*1.55))}.zv-site-nav>span{font-size:7px}.zv-site-content strong{font-size:clamp(31px,8vw,54px)}}
-@media(prefers-reduced-motion:reduce){.zv-cinema{height:auto}.zv-cinema-sticky{height:auto;min-height:660px;position:relative}.zv-cinema-head{position:relative;top:auto;transform:none;opacity:1;margin:70px 0 0}.zv-laptop-stage{margin:80px 0 110px;transform:none}.zv-cinema-bottom{display:none}}
 </style>
 </head>
 <body>
@@ -463,31 +436,7 @@ footer{background:var(--teal-deep);color:#CFE5E1;padding:2.5rem 0}
     </div>
   </section>
 
-  <!-- Scroll-driven laptop showcase -->
-<section class="zv-cinema" aria-labelledby="zv-cinema-title">
- <div class="zv-cinema-sticky">
-  <div class="zv-cinema-head">
-   <p class="zv-cinema-kicker">ZELVORA / DIGITAL EXPERIENCES</p>
-   <h2 id="zv-cinema-title">Votre vision.<br><span>Notre création.</span></h2>
-   <p>Des idées ambitieuses. Des expériences digitales remarquables.</p>
-  </div>
-  <div class="zv-laptop-stage">
-   <div class="zv-laptop">
-    <div class="zv-laptop-display">
-     <div class="zv-laptop-camera"></div>
-     <div class="zv-laptop-screen">
-      <div class="zv-site-nav"><strong>ZELVORA<span>.</span></strong><span>WORK &nbsp;&nbsp; STUDIO &nbsp;&nbsp; CONTACT</span></div>
-      <div class="zv-site-content"><p>DIGITAL EXPERIENCES, REDEFINED.</p><strong>Built to<br><em>stand out.</em></strong><span>CRAFTED FOR YOUR NEXT CHAPTER &nbsp; ↗</span></div>
-      <div class="zv-site-orb"></div>
-     </div>
-    </div>
-    <div class="zv-laptop-base"><div class="zv-laptop-notch"></div></div>
-   </div>
-  </div>
-  <div class="zv-cinema-bottom"><span>SCROLL TO EXPLORE</span><div class="zv-progress"><span></span></div><span>THE REVEAL</span></div>
- </div>
-</section>
-<section id="services" aria-labelledby="services-title">
+  <section id="services" aria-labelledby="services-title">
     <div class="wrap">
       <div class="section-head">
         <h2 id="services-title">Tout ce qu'il faut pour être pris au sérieux en ligne.</h2>
@@ -851,20 +800,6 @@ footer{background:var(--teal-deep);color:#CFE5E1;padding:2.5rem 0}
  browser.addEventListener('animationend',function(){browser.classList.remove('zv-switching')});
 })();
 </script>
-<script>
-/* Scroll-driven cinematic reveal, native browser APIs, no third-party scripts. */
-(function(){
- var section=document.querySelector('.zv-cinema');
- if(!section||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- var scheduled=false;
- function update(){
-  var r=section.getBoundingClientRect(),travel=Math.max(1,r.height-window.innerHeight);
-  var progress=Math.min(1,Math.max(0,-r.top/travel));
-  section.style.setProperty('--zv-progress',progress.toFixed(4));scheduled=false;
- }
- function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(update)}}
- window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);update();
-})();
-</script>
+
 </body>
 </html>
