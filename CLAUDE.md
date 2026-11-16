@@ -27,6 +27,14 @@ Pour une amélioration complète, une démarche efficace : audit de l'existant �
 modifications → vérification (référencement, accessibilité, performance) → test mobile et
 ordinateur → push.
 
+## Cahier des charges (priorité absolue)
+- Chaque fois que tu crées ou modifies un site, tu dois respecter la vision, les objectifs, le ton, le public cible
+  et les contraintes décrits dans le cahier des charges de Zelvora Enterprise.
+- Avant de commencer : lis le cahier des charges (fichier `CAHIER_DES_CHARGES.md` à la racine). S'il est absent,
+  demande-le au propriétaire au lieu de l'inventer.
+- En cas de conflit entre une idée d'amélioration et le cahier des charges, le cahier des charges l'emporte.
+- À la fin de chaque travail, indique brièvement comment le résultat respecte le cahier des charges.
+
 ## Règles
 - Garde le site accessible : contraste suffisant, focus clavier visible, `prefers-reduced-motion` respecté.
 - Vérifie l'affichage mobile (390 px de large) et ordinateur (1440 px) après chaque changement.
