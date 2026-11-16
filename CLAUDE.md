@@ -32,6 +32,19 @@ ordinateur → push.
   (mot géant derrière le sujet en `mix-blend-mode: darken`, révélation à `REVEAL_AT`).
   Contient le brief de référence KINGFISHER. Les démos vont dans `demos/<nom>/`, jamais dans `index.html`.
 
+## Graphe de connaissances (Graphify)
+- Avant de lire des fichiers, consulte d'abord `graphify-out/graph.json` pour comprendre la structure :
+  `graphify query "<question>"`, `graphify explain "<nœud>"` ou `graphify path "A" "B"`.
+  Chaque nœud indique `source_file` et `source_location` (par ex. `index.html` L893-L913) :
+  ne lis ensuite que le strict nécessaire, pas le fichier entier.
+- Si la commande `graphify` est absente, installe-la (`pip install graphifyy`) ou lis `graph.json` directement.
+  Le résumé lisible (nœuds centraux, communautés, liens inattendus) est dans `graphify-out/GRAPH_REPORT.md`.
+- Le graphe guide la lecture mais ne remplace pas le code : s'il ne trouve pas ce que tu cherches ou si un
+  fichier a changé depuis sa construction, lis le fichier concerné et mets le graphe à jour.
+- Après avoir modifié le site, lance `/graphify . --update` (seuls les fichiers modifiés sont réanalysés)
+  et committe `graphify-out/` avec le reste des changements.
+- `graphify-out/` n'est pas publié : `netlify.toml` le renvoie en 404.
+
 ## Règles
 - Garde le site accessible : contraste suffisant, focus clavier visible, `prefers-reduced-motion` respecté.
 - Vérifie l'affichage mobile (390 px de large) et ordinateur (1440 px) après chaque changement.

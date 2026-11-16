@@ -26,3 +26,10 @@
   for = "/og.png"
   [headers.values]
     Cache-Control = "public, max-age=604800"
+
+# Graphe de connaissances Graphify : outil interne, jamais servi publiquement
+[[redirects]]
+  from = "/graphify-out/*"
+  to = "/404.html"
+  status = 404
+  force = true

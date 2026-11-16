@@ -1,0 +1,128 @@
+{
+  ".claude/agents/althy-1.md": {
+    "mtime": 1794863637.0731766,
+    "seen": 1794865446.594045,
+    "ast_hash": "b5101039ee05687bfe334e90a1814048",
+    "semantic_hash": "b5101039ee05687bfe334e90a1814048"
+  },
+  "404.html": {
+    "mtime": 1794795119.572866,
+    "seen": 1794865446.594051,
+    "ast_hash": "6771ded74ed54623cc133baa9342e394",
+    "semantic_hash": "6771ded74ed54623cc133baa9342e394"
+  },
+  "CLAUDE.md": {
+    "mtime": 1794863637.0731766,
+    "seen": 1794865446.5940537,
+    "ast_hash": "c60c40b07a3d47afeac155c103342bac",
+    "semantic_hash": "c60c40b07a3d47afeac155c103342bac"
+  },
+  "README.md": {
+    "mtime": 1794795119.572866,
+    "seen": 1794865446.5940552,
+    "ast_hash": "2479f29f184b30602a470f9a18ee35d0",
+    "semantic_hash": "2479f29f184b30602a470f9a18ee35d0"
+  },
+  "demos/renovation.html": {
+    "mtime": 1794795119.5740635,
+    "seen": 1794865446.5940561,
+    "ast_hash": "a40e8559a82633632b3f0b1a8e7645be",
+    "semantic_hash": "a40e8559a82633632b3f0b1a8e7645be"
+  },
+  "demos/restaurant.html": {
+    "mtime": 1794795119.5740635,
+    "seen": 1794865446.5940573,
+    "ast_hash": "9c469e55ebc7a3b9b9c8cae5e8152fbf",
+    "semantic_hash": "9c469e55ebc7a3b9b9c8cae5e8152fbf"
+  },
+  "demos/salon.html": {
+    "mtime": 1794795119.5740635,
+    "seen": 1794865446.5940583,
+    "ast_hash": "a97c73e5981a43a929713911950798cc",
+    "semantic_hash": "a97c73e5981a43a929713911950798cc"
+  },
+  "index.html": {
+    "mtime": 1794795119.576699,
+    "seen": 1794865446.594059,
+    "ast_hash": "d17e9e9e8aa2cb8eb23c427a23b483c3",
+    "semantic_hash": "d17e9e9e8aa2cb8eb23c427a23b483c3"
+  },
+  "merci.html": {
+    "mtime": 1794795119.576699,
+    "seen": 1794865446.5940597,
+    "ast_hash": "1c3f189b34451cd1b2c5d8480acd9c60",
+    "semantic_hash": "1c3f189b34451cd1b2c5d8480acd9c60"
+  },
+  "robots.txt": {
+    "mtime": 1794795119.576699,
+    "seen": 1794865446.594061,
+    "ast_hash": "c710ebe357ce3bab8598842af30afea1",
+    "semantic_hash": "c710ebe357ce3bab8598842af30afea1"
+  },
+  "demos/img/reno-chantier.webp": {
+    "mtime": 1794795119.5737834,
+    "seen": 1794865446.5940619,
+    "ast_hash": "7a3c2f2b3a93a0c5413a6f9fb52b713b",
+    "semantic_hash": "7a3c2f2b3a93a0c5413a6f9fb52b713b"
+  },
+  "demos/img/reno-cuisine.webp": {
+    "mtime": 1794795119.5740635,
+    "seen": 1794865446.594063,
+    "ast_hash": "b11815cd814f221b814e1bac48550350",
+    "semantic_hash": "b11815cd814f221b814e1bac48550350"
+  },
+  "demos/img/reno-sdb.webp": {
+    "mtime": 1794795119.5740635,
+    "seen": 1794865446.5940638,
+    "ast_hash": "544f29c69fe45a19c9953f232196c19c",
+    "semantic_hash": "544f29c69fe45a19c9953f232196c19c"
+  },
+  "demos/img/resto-chef.webp": {
+    "mtime": 1794795119.5740635,
+    "seen": 1794865446.5940647,
+    "ast_hash": "f892875b870b6c1b38b1abc268bd6a15",
+    "semantic_hash": "f892875b870b6c1b38b1abc268bd6a15"
+  },
+  "demos/img/resto-plat.webp": {
+    "mtime": 1794795119.5740635,
+    "seen": 1794865446.5940654,
+    "ast_hash": "fe770d05854c861f554bc81ed7d37d71",
+    "semantic_hash": "fe770d05854c861f554bc81ed7d37d71"
+  },
+  "demos/img/resto-salle.webp": {
+    "mtime": 1794795119.5740635,
+    "seen": 1794865446.5940664,
+    "ast_hash": "5ef9d81c73ae9c8b768d7d37c29edf6a",
+    "semantic_hash": "5ef9d81c73ae9c8b768d7d37c29edf6a"
+  },
+  "demos/img/salon-brushing.webp": {
+    "mtime": 1794795119.5740635,
+    "seen": 1794865446.5940676,
+    "ast_hash": "115c3f9c412a7353f06386754d8f6f7a",
+    "semantic_hash": "115c3f9c412a7353f06386754d8f6f7a"
+  },
+  "demos/img/salon-couleur.webp": {
+    "mtime": 1794795119.5740635,
+    "seen": 1794865446.5940683,
+    "ast_hash": "561517144ab807dc8aefbcecc80e099c",
+    "semantic_hash": "561517144ab807dc8aefbcecc80e099c"
+  },
+  "demos/img/salon-espace.webp": {
+    "mtime": 1794795119.5740635,
+    "seen": 1794865446.594069,
+    "ast_hash": "1df059494898b7244553250a74b4633a",
+    "semantic_hash": "1df059494898b7244553250a74b4633a"
+  },
+  "logo.svg": {
+    "mtime": 1794795119.576699,
+    "seen": 1794865446.59407,
+    "ast_hash": "906429d0d57775137473a7b7528dd943",
+    "semantic_hash": "906429d0d57775137473a7b7528dd943"
+  },
+  "og.png": {
+    "mtime": 1794795119.576699,
+    "seen": 1794865446.5940707,
+    "ast_hash": "64552573e7631d5757fb113721470d89",
+    "semantic_hash": "64552573e7631d5757fb113721470d89"
+  }
+}
