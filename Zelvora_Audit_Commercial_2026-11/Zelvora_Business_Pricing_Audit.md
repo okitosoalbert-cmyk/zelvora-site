@@ -209,7 +209,7 @@ Trois forfaits suffisent. Un forfait Premium publié serait prématuré : le sur
 
 À retenir :
 - **La marge brute de 96 % ne veut pas dire « très rentable ».** Les coûts directs sont faibles, mais le vrai coût est **votre temps**. C'est le gain horaire qui compte.
-- **La moitié de l'amélioration vient de la méthode, pas du prix.** Le modèle suppose que les heures baissent de 20 à 25 % grâce à un questionnaire de départ, une bibliothèque de sections réutilisables, une maquette après l'acompte et des modifications regroupées. Sans ces changements, une hausse de prix seule ne suffit pas.
+- **La moitié de l'amélioration vient de la méthode, pas du prix.** Le modèle suppose que les heures baissent de 20 à 26 % grâce à un questionnaire de départ, une bibliothèque de sections réutilisables, une maquette après l'acompte et des modifications regroupées. Sans ces changements, une hausse de prix seule ne suffit pas.
 - Essentiel et Croissance proposés restent **un peu sous** l'objectif de 60 $/h (≈ 56 $/h). C'est un choix volontaire tant que Zelvora n'a pas de références. La variante haute (2 150 $, 3 650 $) atteint l'objectif : elle est prévue dans le plan de test.
 
 ### F.3 Entretien (onglet `Entretien`)
