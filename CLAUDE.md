@@ -27,6 +27,11 @@ Pour une amélioration complète, une démarche efficace : audit de l'existant �
 modifications → vérification (référencement, accessibilité, performance) → test mobile et
 ordinateur → push.
 
+## Agents du projet
+- **Althy 1** (`.claude/agents/althy-1.md`) : landing pages cinématiques avec héros vidéo
+  (mot géant derrière le sujet en `mix-blend-mode: darken`, révélation à `REVEAL_AT`).
+  Contient le brief de référence KINGFISHER. Les démos vont dans `demos/<nom>/`, jamais dans `index.html`.
+
 ## Règles
 - Garde le site accessible : contraste suffisant, focus clavier visible, `prefers-reduced-motion` respecté.
 - Vérifie l'affichage mobile (390 px de large) et ordinateur (1440 px) après chaque changement.
