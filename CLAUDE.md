@@ -31,6 +31,9 @@ ordinateur → push.
 - **Althy 1** (`.claude/agents/althy-1.md`) : landing pages cinématiques avec héros vidéo
   (mot géant derrière le sujet en `mix-blend-mode: darken`, révélation à `REVEAL_AT`).
   Contient le brief de référence KINGFISHER. Les démos vont dans `demos/<nom>/`, jamais dans `index.html`.
+- **Directeur artistique** (`.claude/agents/directeur-artistique.md`) : affiches publicitaires verticales 9:16
+  pour les réseaux sociaux (food, retail, street, promos). Livre direction créative, composition, palette,
+  typo, textes, prompt d'image ultra détaillé et auto-critique.
 
 ## Règles
 - Garde le site accessible : contraste suffisant, focus clavier visible, `prefers-reduced-motion` respecté.
