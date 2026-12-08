@@ -3,62 +3,112 @@
   "videos": [
     {
       "id": "v01-erreurs-site",
-      "statut": "a_rendre",
+      "statut": "brouillon_metricool",
       "date": "2026-12-16T10:00:00",
-      "reseaux": ["tiktok", "instagram", "facebook", "youtube"],
+      "reseaux": [
+        "tiktok",
+        "instagram",
+        "facebook",
+        "youtube"
+      ],
       "titreYoutube": "3 erreurs qui font fuir les clients de ton site",
       "kicker": "Site web",
       "hook": "Ton site fait *fuir* tes clients. Voici pourquoi.",
       "points": [
-        { "title": "Il est lent sur téléphone", "body": "S'il met plus de 3 secondes à s'ouvrir, beaucoup de visiteurs partent avant de le voir." },
-        { "title": "Ton numéro est caché", "body": "On doit trouver comment te joindre en moins de 5 secondes." },
-        { "title": "Il parle de toi", "body": "Ton client veut savoir ce qu'il y gagne, pas l'histoire de l'entreprise." }
+        {
+          "title": "Il est lent sur téléphone",
+          "body": "S'il met plus de 3 secondes à s'ouvrir, beaucoup de visiteurs partent avant de le voir."
+        },
+        {
+          "title": "Ton numéro est caché",
+          "body": "On doit trouver comment te joindre en moins de 5 secondes."
+        },
+        {
+          "title": "Il parle de toi",
+          "body": "Ton client veut savoir ce qu'il y gagne, pas l'histoire de l'entreprise."
+        }
       ],
       "cta": "Tu veux qu'on regarde ton site ?",
       "ctaButton": "Écris SITE en commentaire",
       "note": "",
-      "legende": "3 erreurs qui coûtent des clients à ton site. Laquelle tu fais ? 👇\n\nUn site clair, rapide et à prix fixe : lien dans la bio.\n\n#siteweb #petiteentreprise #entrepreneur #marketing #quebec"
+      "legende": "3 erreurs qui coûtent des clients à ton site. Laquelle tu fais ? 👇\n\nUn site clair, rapide et à prix fixe : lien dans la bio.\n\n#siteweb #petiteentreprise #entrepreneur #marketing #quebec",
+      "metricoolUuid": "1446623923547426059"
     },
     {
       "id": "v02-sept-signes",
-      "statut": "a_rendre",
+      "statut": "brouillon_metricool",
       "date": "2026-12-17T18:00:00",
-      "reseaux": ["tiktok", "instagram", "facebook", "youtube"],
+      "reseaux": [
+        "tiktok",
+        "instagram",
+        "facebook",
+        "youtube"
+      ],
       "titreYoutube": "7 signes que ton site te fait perdre des clients",
       "kicker": "Test rapide",
       "hook": "7 signes que ton site te fait *perdre* des clients",
       "pointDuration": 2.6,
       "points": [
-        { "title": "Il est lent sur téléphone" },
-        { "title": "Ton numéro n'est pas visible tout de suite" },
-        { "title": "Les infos datent de plus d'un an" },
-        { "title": "On ne te trouve pas sur Google avec ton métier et ta ville" },
-        { "title": "Il n'a pas de cadenas (pas de HTTPS)" },
-        { "title": "Aucun bouton clair pour te contacter" },
-        { "title": "Tu as gêne de donner son adresse" }
+        {
+          "title": "Il est lent sur téléphone"
+        },
+        {
+          "title": "Ton numéro n'est pas visible tout de suite"
+        },
+        {
+          "title": "Les infos datent de plus d'un an"
+        },
+        {
+          "title": "On ne te trouve pas sur Google avec ton métier et ta ville"
+        },
+        {
+          "title": "Il n'a pas de cadenas (pas de HTTPS)"
+        },
+        {
+          "title": "Aucun bouton clair pour te contacter"
+        },
+        {
+          "title": "Tu as gêne de donner son adresse"
+        }
       ],
       "cta": "3 signes ou plus ? Il est temps d'en parler.",
       "ctaButton": "Devis gratuit, sans engagement",
       "note": "",
-      "legende": "Combien de signes pour ton site ? Dis-le en commentaire 👇\n\nRéponse sous 24 heures ouvrables, devis gratuit : lien dans la bio.\n\n#siteweb #petiteentreprise #entrepreneur #webdesign #quebec"
+      "legende": "Combien de signes pour ton site ? Dis-le en commentaire 👇\n\nRéponse sous 24 heures ouvrables, devis gratuit : lien dans la bio.\n\n#siteweb #petiteentreprise #entrepreneur #webdesign #quebec",
+      "metricoolUuid": "6697653885250585668"
     },
     {
       "id": "v03-prix-site",
-      "statut": "a_rendre",
+      "statut": "brouillon_metricool",
       "date": "2026-12-23T10:00:00",
-      "reseaux": ["tiktok", "instagram", "facebook", "youtube"],
+      "reseaux": [
+        "tiktok",
+        "instagram",
+        "facebook",
+        "youtube"
+      ],
       "titreYoutube": "Combien coûte vraiment un site web ? Nos prix fixes",
       "kicker": "Prix fixes",
       "hook": "Combien coûte *vraiment* un site web ?",
       "points": [
-        { "title": "Départ : 950 $", "body": "Une page longue, adaptée au mobile. Livré en 1 à 2 semaines." },
-        { "title": "Essentiel : 1 950 $", "body": "Jusqu'à 5 pages, référencement de base et fiche Google Business." },
-        { "title": "Croissance : dès 3 400 $", "body": "Jusqu'à 8 pages, rédaction des textes incluse." }
+        {
+          "title": "Départ : 950 $",
+          "body": "Une page longue, adaptée au mobile. Livré en 1 à 2 semaines."
+        },
+        {
+          "title": "Essentiel : 1 950 $",
+          "body": "Jusqu'à 5 pages, référencement de base et fiche Google Business."
+        },
+        {
+          "title": "Croissance : dès 3 400 $",
+          "body": "Jusqu'à 8 pages, rédaction des textes incluse."
+        }
       ],
       "cta": "Offre de lancement : jusqu'à 900 $ de moins pour nos 3 premiers projets.",
       "ctaButton": "Voir les forfaits",
       "note": "Prix en dollars canadiens, paiement unique.",
-      "legende": "Des prix fixes, affichés, sans surprise. Lequel te ressemble ? 👇\n\nOffre de lancement pour nos 3 premiers projets : lien dans la bio.\n\n#siteweb #petiteentreprise #entrepreneur #prix #quebec"
+      "legende": "Des prix fixes, affichés, sans surprise. Lequel te ressemble ? 👇\n\nOffre de lancement pour nos 3 premiers projets : lien dans la bio.\n\n#siteweb #petiteentreprise #entrepreneur #prix #quebec",
+      "metricoolUuid": "-5684900649476668242"
     }
   ]
 }
