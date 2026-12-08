@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Gabarit vidéo Zelvora</title>
+<style>
+  @font-face { font-family: "Bricolage Grotesque"; font-weight: 800; src: url("../../fonts/bricolage-grotesque-latin-800-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Bricolage Grotesque"; font-weight: 700; src: url("../../fonts/bricolage-grotesque-latin-700-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Figtree"; font-weight: 500; src: url("../../fonts/figtree-latin-500-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Figtree"; font-weight: 600; src: url("../../fonts/figtree-latin-600-normal.woff2") format("woff2"); }
+
+  :root { --teal:#0E5E5A; --teal-deep:#0A4542; --sun:#FFC83D; --ink:#16233B; --mint:#DDF1EC; --cream:#F4EFE2; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 540px; height: 960px; overflow: hidden; }
+  body { background: var(--teal-deep); color: #fff; font-family: "Figtree", sans-serif; }
+
+  #stage { position: relative; width: 540px; height: 960px; overflow: hidden;
+           background: radial-gradient(120% 80% at 80% 0%, var(--teal) 0%, var(--teal-deep) 70%); }
+  .blob { position: absolute; border-radius: 50%; background: var(--sun); opacity: .14; }
+  #blob1 { width: 420px; height: 420px; right: -160px; top: -120px; }
+  #blob2 { width: 300px; height: 300px; left: -140px; bottom: -80px; background: var(--mint); opacity: .10; }
+
+  .brand { position: absolute; top: 34px; left: 36px; display: flex; align-items: center; gap: 12px;
+           font-family: "Bricolage Grotesque"; font-weight: 700; font-size: 22px; letter-spacing: .5px; }
+  .brand img { width: 40px; height: 40px; }
+
+  .progress { position: absolute; left: 36px; right: 36px; top: 96px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.18); }
+  .progress i { display: block; height: 100%; width: 0; border-radius: 3px; background: var(--sun); }
+
+  .scene { position: absolute; left: 36px; right: 36px; top: 0; bottom: 0; display: flex; flex-direction: column;
+           justify-content: center; opacity: 0; }
+  .kicker { display: inline-block; align-self: flex-start; background: var(--sun); color: var(--ink);
+            font-weight: 600; font-size: 20px; padding: 8px 16px; border-radius: 999px; margin-bottom: 26px; }
+  .hook { font-family: "Bricolage Grotesque"; font-weight: 800; font-size: 60px; line-height: 1.04; }
+  .hook em { font-style: normal; color: var(--sun); }
+  .num { width: 92px; height: 92px; border-radius: 24px; background: var(--sun); color: var(--ink);
+         display: grid; place-items: center; font-family: "Bricolage Grotesque"; font-weight: 800; font-size: 54px; margin-bottom: 30px; }
+  .title { font-family: "Bricolage Grotesque"; font-weight: 800; font-size: 50px; line-height: 1.06; margin-bottom: 22px; }
+  .body { font-size: 28px; line-height: 1.35; font-weight: 500; color: var(--mint); }
+  .cta-title { font-family: "Bricolage Grotesque"; font-weight: 800; font-size: 52px; line-height: 1.06; margin-bottom: 28px; }
+  .cta-btn { align-self: flex-start; background: var(--sun); color: var(--ink); font-weight: 600; font-size: 28px;
+             padding: 18px 28px; border-radius: 16px; margin-bottom: 22px; }
+  .url { font-size: 24px; font-weight: 600; color: var(--mint); }
+  .note { position: absolute; left: 36px; right: 36px; bottom: 40px; font-size: 18px; color: rgba(255,255,255,.65); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="blob" id="blob1"></div>
+  <div class="blob" id="blob2"></div>
+  <div class="brand"><img src="../../logo.svg" alt="">ZELVORA</div>
+  <div class="progress"><i id="bar"></i></div>
+  <div id="scenes"></div>
+  <div class="note" id="note"></div>
+</div>
+<script>
+// Le script de la vidéo est injecté dans window.SCRIPT par render.js.
+// renderAt(t) dessine l'image exacte au temps t (secondes) : rendu déterministe, image par image.
+(function () {
+  var S = window.SCRIPT;
+  var HOOK = 3.0, POINT = S.pointDuration || 3.6, CTA = 3.4, FADE = 0.35;
+  var scenes = [];
+  var root = document.getElementById("scenes");
+
+  // Échappe le HTML, puis pose des espaces insécables à la française :
+  // jamais de coupure dans « 3 400 $ », « dès 3 400 », ni avant « : ? ! ».
+  function esc(s) {
+    return String(s)
+      .replace(/[&<>"]/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; })
+      .replace(/(\d) (?=\d{3}\b)/g, "$1 ")
+      .replace(/ (?=[$€%:?!;])/g, " ")
+      .replace(/\b(dès|à|de) (?=\d)/g, "$1 ")
+      .replace(/(\d) (?=[a-zàâçéèêëîïôûù])/g, "$1 ");
+  }
+  function add(html, dur) {
+    var el = document.createElement("div");
+    el.className = "scene";
+    el.innerHTML = html;
+    root.appendChild(el);
+    var start = scenes.length ? scenes[scenes.length - 1].end : 0;
+    scenes.push({ el: el, start: start, end: start + dur });
+  }
+
+  // Les mots entre *astérisques* du titre d'accroche passent en jaune soleil.
+  var hook = esc(S.hook).replace(/\*([^*]+)\*/g, "<em>$1</em>");
+  add((S.kicker ? '<span class="kicker">' + esc(S.kicker) + '</span>' : "") + '<p class="hook">' + hook + "</p>", HOOK);
+  S.points.forEach(function (p, i) {
+    add('<div class="num">' + (i + 1) + '</div><p class="title">' + esc(p.title) + '</p>' +
+        (p.body ? '<p class="body">' + esc(p.body) + "</p>" : ""), POINT);
+  });
+  add('<p class="cta-title">' + esc(S.cta) + '</p><span class="cta-btn">' + esc(S.ctaButton || "Parlons de votre site") +
+      '</span><span class="url">zelvora-enterprise.netlify.app</span>', CTA);
+
+  document.getElementById("note").textContent = S.note || "";
+  window.DURATION = scenes[scenes.length - 1].end;
+
+  function ease(x) { x = Math.min(1, Math.max(0, x)); return 1 - Math.pow(1 - x, 3); }
+
+  window.renderAt = function (t) {
+    document.getElementById("bar").style.width = (100 * Math.min(1, t / window.DURATION)) + "%";
+    scenes.forEach(function (s, i) {
+      var last = i === scenes.length - 1;
+      var inP = ease((t - s.start) / FADE);
+      var outP = last ? 0 : ease((t - (s.end - FADE)) / FADE);
+      var visible = t >= s.start && (last || t < s.end);
+      var o = visible ? inP * (1 - outP) : 0;
+      s.el.style.opacity = o;
+      s.el.style.transform = "translateY(" + ((1 - inP) * 40 - outP * 40) + "px)";
+    });
+    var b = (t / window.DURATION);
+    document.getElementById("blob1").style.transform = "translate(" + (-30 * b) + "px," + (40 * b) + "px)";
+    document.getElementById("blob2").style.transform = "translate(" + (30 * b) + "px," + (-30 * b) + "px)";
+  };
+  window.renderAt(0);
+})();
+</script>
+</body>
+</html>
