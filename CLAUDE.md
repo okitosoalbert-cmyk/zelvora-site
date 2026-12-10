@@ -46,6 +46,8 @@ ordinateur → push.
 Outils Python utilisés par ces skills (à réinstaller dans une nouvelle session cloud) :
 `pip install yt-dlp openai-whisper faster-whisper mediapipe opencv-python-headless pillow google-genai`.
 Les vidéos produites pour le site restent dans `demos/<nom>/` et doivent respecter `prefers-reduced-motion`.
+- **reel-ecran-portable** (skill du projet) : analyser un reel de motion design et refaire le même type de vidéo
+  en code (portable 3D sur table réfléchissante, film de scènes animées, musique synthétisée). Gabarit et méthode dans la skill.
 
 ## Règles
 - Garde le site accessible : contraste suffisant, focus clavier visible, `prefers-reduced-motion` respecté.

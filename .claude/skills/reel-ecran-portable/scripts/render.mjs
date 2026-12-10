@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Copie adaptée de .claude/skills/javascript-animation/scripts/render.mjs (licence MIT) : attend window.READY (polices).
+// Copie adaptée de .claude/skills/javascript-animation/scripts/render.mjs (licence MIT) : attend window.READY (polices de la marque).
 // render.mjs: seek-render a canvas animation page to MP4, stills, or a contact sheet.
 //
 // The page must expose:  window.draw(frame)  window.FRAMES  window.FPS
