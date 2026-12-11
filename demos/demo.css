@@ -1,4 +1,4 @@
-/* Base commune des sites de démonstration Zelvora */
+/* Base commune des sites de démonstration Theivira */
 @font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/bricolage-grotesque-latin-700-normal.woff2) format("woff2")}
 @font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:800;font-display:swap;src:url(/fonts/bricolage-grotesque-latin-800-normal.woff2) format("woff2")}
 @font-face{font-family:"Figtree";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/figtree-latin-400-normal.woff2) format("woff2")}
@@ -16,7 +16,7 @@ h1,h2,h3,p{margin:0}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:6px}
 
-/* Bandeau Zelvora : la démo est toujours présentée comme telle */
+/* Bandeau Theivira : la démo est toujours présentée comme telle */
 .zv-bar{background:#0E5E5A;color:#fff;font:500 .92rem/1.4 "Figtree",system-ui,sans-serif}
 .zv-bar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem 1rem;padding:.6rem 0}
 .zv-bar p{display:flex;align-items:center;gap:.55rem}
