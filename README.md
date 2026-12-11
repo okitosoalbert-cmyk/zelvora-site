@@ -1,6 +1,6 @@
-# Zelvora Enterprise : site web
+# Theivira Enterprise : site web
 
-Site vitrine de l'agence Zelvora Enterprise.
+Site vitrine de l'agence Theivira Enterprise.
 
 - En ligne : https://zelvora-enterprise.netlify.app
 - Hébergement : Netlify (plan gratuit)
@@ -11,7 +11,7 @@ Site vitrine de l'agence Zelvora Enterprise.
 |---|---|
 | `index.html` | Page principale (tout le site : textes, styles et scripts) |
 | `merci.html` | Page affichée après l'envoi du formulaire de devis |
-| `logo.svg` | Logo Zelvora (aussi utilisé comme icône d'onglet) |
+| `logo.svg` | Logo Theivira (aussi utilisé comme icône d'onglet) |
 | `og.png` | Image affichée quand on partage le lien sur les réseaux sociaux |
 | `fonts/` | Polices Bricolage Grotesque et Figtree, hébergées sur le site |
 | `demos/` | Trois sites de démonstration (restaurant, salon, rénovation) pour des entreprises fictives, avec leurs photos Unsplash dans `demos/img/` |
