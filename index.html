@@ -50,9 +50,9 @@
         "@type": "OfferCatalog",
         "name": "Forfaits de création de site web",
         "itemListElement": [
-          {"@type": "Offer", "name": "Forfait Départ", "description": "Site d'une page longue adapté au mobile, livré en 1 à 2 semaines.", "price": "950", "priceCurrency": "CAD"},
-          {"@type": "Offer", "name": "Forfait Essentiel", "description": "Jusqu'à 5 pages sur mesure, référencement de base et fiche Google Business, livré en 2 à 3 semaines.", "price": "1950", "priceCurrency": "CAD"},
-          {"@type": "Offer", "name": "Forfait Croissance", "description": "Jusqu'à 8 pages sur mesure, rédaction des textes et référencement par mots-clés, livré en 3 à 5 semaines.", "price": "3400", "priceCurrency": "CAD"},
+          {"@type": "Offer", "name": "Forfait Départ", "description": "Site d'une page longue adapté au mobile, en français et en anglais, livré en 1 à 2 semaines.", "price": "950", "priceCurrency": "CAD"},
+          {"@type": "Offer", "name": "Forfait Essentiel", "description": "Jusqu'à 5 pages sur mesure, en français et en anglais, référencement de base et fiche Google Business, livré en 2 à 3 semaines.", "price": "1950", "priceCurrency": "CAD"},
+          {"@type": "Offer", "name": "Forfait Croissance", "description": "Jusqu'à 8 pages sur mesure, en français et en anglais, rédaction des textes et référencement par mots-clés, livré en 3 à 5 semaines.", "price": "3400", "priceCurrency": "CAD"},
           {"@type": "Offer", "name": "Entretien mensuel", "description": "Hébergement, surveillance, copie de sauvegarde et jusqu'à 1 heure de modifications par mois.", "price": "75", "priceCurrency": "CAD"}
         ]
       }
@@ -781,6 +781,7 @@ html{scroll-padding-top:88px}
           <p class="price-note">paiement unique</p>
           <ul>
             <li>Une page longue, adaptée au mobile (jusqu'à 6 sections)</li>
+            <li>Versions française et anglaise incluses</li>
             <li>Formulaire, bouton d'appel ou WhatsApp, plan d'accès</li>
             <li>Bases du référencement Google</li>
             <li>1 série de modifications</li>
@@ -798,6 +799,7 @@ html{scroll-padding-top:88px}
           <p class="price-note">paiement unique</p>
           <ul>
             <li>Jusqu'à 5 pages sur mesure</li>
+            <li>Versions française et anglaise incluses</li>
             <li>Référencement de base sur chaque page</li>
             <li>Création de votre fiche Google Business</li>
             <li>Formulaire, bouton d'appel et réseaux sociaux</li>
@@ -819,7 +821,7 @@ html{scroll-padding-top:88px}
             <li>Rédaction des textes incluse</li>
             <li>Référencement par mots-clés et fiche Google</li>
             <li>Intégration de votre outil de réservation ou de vente</li>
-            <li><span>Version anglaise en option : <span data-price="bili">900 $</span></span></li>
+            <li>Versions française et anglaise incluses</li>
             <li>2 séries de modifications et 30 jours de soutien</li>
             <li>Livré en 3 à 5 semaines</li>
           </ul>
@@ -1015,9 +1017,9 @@ html{scroll-padding-top:88px}
 
   // Currency switcher
   var prices = {
-    CAD:{start:"950 $",core:"1 950 $",grow:"3 400 $",care:"75 $ / mois",hour:"75 $",bili:"900 $",lstart:"750 $",lcore:"1 500 $",lgrow:"2 500 $"},
-    USD:{start:"675 $ US",core:"1 375 $ US",grow:"2 375 $ US",care:"55 $ US / mois",hour:"55 $ US",bili:"625 $ US",lstart:"550 $ US",lcore:"1 100 $ US",lgrow:"1 850 $ US"},
-    EUR:{start:"600 €",core:"1 250 €",grow:"2 150 €",care:"50 € / mois",hour:"50 €",bili:"575 €",lstart:"500 €",lcore:"1 000 €",lgrow:"1 700 €"}
+    CAD:{start:"950 $",core:"1 950 $",grow:"3 400 $",care:"75 $ / mois",hour:"75 $",lstart:"750 $",lcore:"1 500 $",lgrow:"2 500 $"},
+    USD:{start:"675 $ US",core:"1 375 $ US",grow:"2 375 $ US",care:"55 $ US / mois",hour:"55 $ US",lstart:"550 $ US",lcore:"1 100 $ US",lgrow:"1 850 $ US"},
+    EUR:{start:"600 €",core:"1 250 €",grow:"2 150 €",care:"50 € / mois",hour:"50 €",lstart:"500 €",lcore:"1 000 €",lgrow:"1 700 €"}
   };
   var curNames = {CAD:"dollars canadiens", USD:"dollars américains", EUR:"euros"};
   var curBtns = document.querySelectorAll(".currency button");
