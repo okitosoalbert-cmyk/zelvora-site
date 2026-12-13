@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /merci.html
 
-Sitemap: https://zelvora-enterprise.netlify.app/sitemap.xml
+Sitemap: https://theivira.com/sitemap.xml
