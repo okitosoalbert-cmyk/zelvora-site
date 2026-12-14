@@ -27,6 +27,15 @@ Pour une amélioration complète, une démarche efficace : audit de l'existant �
 modifications → vérification (référencement, accessibilité, performance) → test mobile et
 ordinateur → push.
 
+## Hallmark : toujours actif
+- Pour TOUT travail d'interface sur ce site (création, modification, restylage, refonte, revue
+  de HTML ou CSS, y compris `index.html` et `merci.html`), utilise toujours le skill `hallmark`,
+  même si on ne le nomme pas. Applique au minimum son « Floor » et lance
+  `node ~/.claude/skills/hallmark/scripts/sloplint.mjs <fichier> --render` avant de livrer.
+- Ne laisse pas Hallmark tirer un thème au hasard : l'identité Zelvora ci-dessus (couleurs,
+  polices) reste la référence ; elle sert de thème Hallmark.
+- Si le skill est absent, installe-le : `npx skills add nutlope/hallmark -g`.
+
 ## Agents du projet
 - **Althy 1** (`.claude/agents/althy-1.md`) : landing pages cinématiques avec héros vidéo
   (mot géant derrière le sujet en `mix-blend-mode: darken`, révélation à `REVEAL_AT`).
