@@ -36,6 +36,14 @@ ordinateur → push.
   polices) reste la référence ; elle sert de thème Hallmark.
 - Si le skill est absent, installe-le : `npx skills add nutlope/hallmark -g`.
 
+## Sécurité : toujours active
+- Après CHAQUE création ou modification du site (pages, formulaire Netlify, scripts, `netlify.toml`),
+  utilise le skill `security-audit` (Cloudflare) en mode « diff review » sur les changements,
+  avant de livrer et avant chaque push. Corrige les failles trouvées et résume-les.
+- Audit complet (unit review, 1 à 2,5 h, plusieurs dizaines de dollars) seulement sur demande explicite.
+- Si le skill est absent : cloner `https://github.com/cloudflare/security-audit-skill` et copier
+  `skills/security-audit` dans `~/.claude/skills/`.
+
 ## Agents du projet
 - **Althy 1** (`.claude/agents/althy-1.md`) : landing pages cinématiques avec héros vidéo
   (mot géant derrière le sujet en `mix-blend-mode: darken`, révélation à `REVEAL_AT`).
