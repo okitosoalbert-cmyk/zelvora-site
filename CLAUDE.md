@@ -36,6 +36,13 @@ ordinateur → push.
   polices) reste la référence ; elle sert de thème Hallmark.
 - Si le skill est absent, installe-le : `npx skills add nutlope/hallmark -g`.
 
+## Impeccable : toujours actif
+- Pour TOUT travail d'interface, utilise aussi le skill `impeccable` (critique, audit, polissage,
+  animation), même si on ne le nomme pas. Il s'agit d'un raffinement : garde l'identité Zelvora,
+  le contenu et les fonctions ; aucune refonte sans demande explicite.
+- En cas de conflit : identité Zelvora (ci-dessus), puis Floor de Hallmark, puis Impeccable.
+- Si le skill est absent : `npx impeccable install` (portée globale).
+
 ## Sécurité : toujours active
 - Après CHAQUE création ou modification du site (pages, formulaire Netlify, scripts, `netlify.toml`),
   utilise le skill `security-audit` (Cloudflare) en mode « diff review » sur les changements,
