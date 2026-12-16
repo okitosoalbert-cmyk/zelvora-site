@@ -39,3 +39,13 @@ ordinateur → push.
 - Les prix existent en trois devises (CAD, USD, EUR) : mets à jour l'objet `prices` du script ET le texte HTML par défaut (CAD).
 - Le formulaire utilise Netlify Forms : garde `data-netlify="true"`, `name="devis"` et le champ caché `form-name`.
 - Chaque déploiement en production coûte 15 crédits Netlify sur 300 par mois : regroupe les modifications avant de pousser.
+
+## Direction visuelle des nouveaux sites clients (pas `index.html` de Zelvora)
+Niveau Awwwards, centré sur le produit, sans « look IA ».
+- Héros plein écran centré sur le produit (vraie photo ou 3D), typographie énorme, 1 phrase, 1 bouton.
+- Défilement narratif en étapes numérotées ; le produit se décompose, se transforme ou immerge (plat qui flotte, avant/après, plongée).
+- Palette propre à la marque ; restauration : sombre et chaude.
+- 1 ou 2 effets nommés max : vue éclatée, héros avant/après, distorsion liquide, bouton Venom, galerie en spirale, portrait en particules, accordéon d'images, animation ASCII, parallaxe 3D, explosion en trame.
+- UX : une seule mise en avant par écran, lois de Fitts et de Hick, réponse < 400 ms, mobile soigné, `prefers-reduced-motion`.
+- Interdit (look IA) : violet+noir, dégradés criards, liquid glass, 3 cartes en ligne, bento, Inter/Space Grotesk, émojis, icônes Lucide, coins très arrondis, néon, faux témoignages, 3 niveaux de prix, puces à coches, « ce n'est pas X, c'est Y ».
+- Références : Awwwards, Godly, SiteInspire, Codrops (effets), GSAP ScrollTrigger, Three.js, Lenis, bibliothèque MotionSites.
