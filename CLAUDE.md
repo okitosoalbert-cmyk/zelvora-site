@@ -1,6 +1,6 @@
 # Consignes pour Claude Code
 
-Site statique (HTML, CSS et JavaScript sans framework ni étape de build) de Zelvora Enterprise,
+Site statique (HTML, CSS et JavaScript sans framework ni étape de build) de Theivira Enterprise (anciennement Zelvora),
 une agence de création de sites web pour petites entreprises, au Canada et à l'international.
 Le propriétaire est francophone : réponds en français.
 
@@ -40,7 +40,7 @@ ordinateur → push.
 - Le formulaire utilise Netlify Forms : garde `data-netlify="true"`, `name="devis"` et le champ caché `form-name`.
 - Chaque déploiement en production coûte 15 crédits Netlify sur 300 par mois : regroupe les modifications avant de pousser.
 
-## Direction visuelle des nouveaux sites clients (pas `index.html` de Zelvora)
+## Direction visuelle des nouveaux sites clients (pas `index.html` de Theivira)
 Niveau Awwwards, centré sur le produit, sans « look IA ».
 - Héros plein écran centré sur le produit (vraie photo ou 3D), typographie énorme, 1 phrase, 1 bouton.
 - Défilement narratif en étapes numérotées ; le produit se décompose, se transforme ou immerge (plat qui flotte, avant/après, plongée).
